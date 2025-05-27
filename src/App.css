@@ -1,0 +1,57 @@
+.card {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.6), transparent 60%);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s ease-in-out;
+  z-index: -1;
+  filter: blur(30px);
+}
+
+.hover-red:hover::before {
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.8), transparent 60%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.hover-orange::before {
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.6), transparent 60%);
+}
+
+.hover-orange:hover::before {
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.8), transparent 60%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+/* Glowing card effect */
+.card {
+  transition: box-shadow 0.4s ease-in-out;
+  border-radius: 1rem;
+}
+
+.hover-red:hover {
+  box-shadow: 0 0 25px 10px rgba(255, 50, 50, 0.6);
+}
+
+.hover-orange:hover {
+  box-shadow: 0 0 25px 10px rgba(255, 165, 0, 0.6);
+}
+
+/* Glowing button */
+.glow-button {
+  transition: box-shadow 0.4s ease-in-out;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 25px 5px rgba(255, 255, 0, 0.8);
+}
