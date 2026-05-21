@@ -3,9 +3,9 @@ import "remixicon/fonts/remixicon.css";
 
 function Footer() {
   return (
-    <footer className="bg-black text-white py-10 px-5 text-center">
-      <h2 className="text-4xl mb-6">Follow me on</h2>
-      <div className="flex justify-center gap-8 text-4xl mb-6">
+    <footer className="bg-black px-4 py-8 text-center text-white md:px-5 md:py-10">
+      <h2 className="mb-6 text-3xl md:text-4xl">Follow me on</h2>
+      <div className="mb-6 flex justify-center gap-8 text-3xl md:text-4xl">
         <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
           <i className="ri-facebook-box-fill hover:text-blue-500 transition-all duration-300"></i>
         </a>
@@ -23,7 +23,7 @@ function Footer() {
         </a>
       </div>
 
-      <p className="text-xl mb-4">
+      <p className="mb-4 text-lg md:text-xl">
         Email:pratikdash9938@gmail.com
       </p>
 
