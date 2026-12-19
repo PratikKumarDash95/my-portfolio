@@ -45,13 +45,13 @@ export default function Navbar({ data }) {
           : 'border-transparent bg-transparent backdrop-blur-none'
       }`}
     >
-      <div className="mx-auto flex h-[70px] w-full max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-16">
+      <div className="mx-auto flex h-[60px] w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 md:h-[70px] md:px-12 lg:px-16">
         <a
           href="#top"
           aria-label="Home"
           className="flex items-center gap-3 text-white transition-opacity hover:opacity-80"
         >
-          <CodeMark className="h-6 w-9" />
+          <CodeMark className="h-5 w-7 md:h-6 md:w-9" />
         </a>
 
         <nav className="hidden items-center gap-10 md:flex lg:gap-14" aria-label="Primary">

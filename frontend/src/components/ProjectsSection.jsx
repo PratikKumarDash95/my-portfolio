@@ -15,9 +15,9 @@ export default function ProjectsSection({ section, projects, source }) {
   return (
     <section
       id="projects"
-      className="relative border-t border-white/10 bg-[#050505] py-24 md:py-32"
+      className="relative border-t border-white/10 bg-[#050505] py-14 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 lg:px-16">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-3">
@@ -31,7 +31,7 @@ export default function ProjectsSection({ section, projects, source }) {
                 </span>
               )}
             </div>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-white sm:mt-3 sm:text-4xl md:text-5xl">
               {section?.title || 'Featured Projects'}
             </h2>
           </div>
@@ -59,7 +59,7 @@ export default function ProjectsSection({ section, projects, source }) {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, idx) => (
               <motion.article
@@ -69,7 +69,7 @@ export default function ProjectsSection({ section, projects, source }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="card-glow group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0b0d] p-7 transition-all duration-300"
+                className="card-glow group flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0b0d] p-5 transition-all duration-300 sm:rounded-2xl sm:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">

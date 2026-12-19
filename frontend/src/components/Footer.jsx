@@ -1,10 +1,11 @@
-import { Github, Linkedin, Instagram, Mail, Globe, Twitter, Shield, Coffee } from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook, Mail, Globe, Twitter, Shield, Coffee } from 'lucide-react';
 import { CodeMark } from './Navbar.jsx';
 
 const iconMap = {
   github: Github,
   linkedin: Linkedin,
   instagram: Instagram,
+  facebook: Facebook,
   mail: Mail,
   twitter: Twitter,
   globe: Globe,

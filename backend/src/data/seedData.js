@@ -92,9 +92,10 @@ export const defaultSiteConfig = {
     brandName: 'Pratik Kumar Dash',
     copyrightText: 'Built with the MERN stack.',
     socials: [
-      { label: 'GitHub', href: 'https://github.com', icon: 'github' },
+      { label: 'GitHub', href: 'https://github.com/PratikKumarDash95', icon: 'github' },
       { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
-      { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+      { label: 'Instagram', href: 'https://www.instagram.com/pratik_dash_03/', icon: 'instagram' },
+      { label: 'Facebook', href: 'https://www.facebook.com/pratik.dash.7315', icon: 'facebook' },
       { label: 'Email', href: 'mailto:pratikdash9938@gmail.com', icon: 'mail' },
     ],
   },

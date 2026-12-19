@@ -9,10 +9,10 @@ export default function AboutSection({ data }) {
   return (
     <section
       id="about"
-      className="relative border-t border-white/10 bg-[#08080a] py-24 md:py-32"
+      className="relative border-t border-white/10 bg-[#08080a] py-14 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
-        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 lg:px-16">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -20,17 +20,17 @@ export default function AboutSection({ data }) {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#dc142c] sm:text-xs">
               {data?.eyebrow || 'About'}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-white sm:mt-3 sm:text-4xl md:text-5xl">
               {data?.name || 'Pratik Kumar Dash'}
             </h2>
             {data?.bio1 && (
-              <p className="mt-6 text-base leading-relaxed text-neutral-300">{data.bio1}</p>
+              <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:mt-6 sm:text-base">{data.bio1}</p>
             )}
             {data?.bio2 && (
-              <p className="mt-4 text-base leading-relaxed text-neutral-400">{data.bio2}</p>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-400 sm:mt-4 sm:text-base">{data.bio2}</p>
             )}
 
             <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0d0d10] p-5 sm:flex-row sm:items-center sm:justify-between">

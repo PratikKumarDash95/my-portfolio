@@ -17,15 +17,15 @@ export default function CertificationsSection({ section, certifications }) {
   return (
     <section
       id="certifications"
-      className="relative border-t border-white/10 bg-[#08080a] py-24 md:py-32"
+      className="relative border-t border-white/10 bg-[#08080a] py-14 sm:py-20 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 lg:px-16">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
               {section?.eyebrow || 'Credentials'}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-white sm:mt-3 sm:text-4xl md:text-5xl">
               {section?.title || 'Certifications & Hackathons'}
             </h2>
           </div>
@@ -34,7 +34,7 @@ export default function CertificationsSection({ section, certifications }) {
           )}
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
           {certifications.map((cert, idx) => (
             <motion.button
               type="button"

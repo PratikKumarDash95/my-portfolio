@@ -32,7 +32,7 @@ const socialSchema = new mongoose.Schema(
     href: { type: String, required: true, trim: true },
     icon: {
       type: String,
-      enum: ['github', 'linkedin', 'instagram', 'mail', 'globe', 'twitter'],
+      enum: ['github', 'linkedin', 'instagram', 'facebook', 'mail', 'globe', 'twitter'],
       default: 'globe',
     },
   },

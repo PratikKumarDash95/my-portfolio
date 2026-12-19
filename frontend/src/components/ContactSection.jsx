@@ -43,15 +43,15 @@ export default function ContactSection({ data }) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/10 bg-[#050505] py-24 md:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#050505] py-14 sm:py-20 md:py-28"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full bg-[#dc142c]/12 blur-[140px]"
       />
 
-      <div className="relative mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-12 lg:px-16">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:items-start">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -62,11 +62,11 @@ export default function ContactSection({ data }) {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
               {data?.eyebrow || 'Contact'}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-white sm:mt-3 sm:text-4xl md:text-5xl">
               {data?.title || "Let's Build Together"}
             </h2>
             {data?.description && (
-              <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-400">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-neutral-400 sm:mt-5 sm:text-base">
                 {data.description}
               </p>
             )}
