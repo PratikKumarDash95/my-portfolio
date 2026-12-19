@@ -95,7 +95,7 @@ export default function IntroSplash({ preloadUrls = [], onDone }) {
         preload="auto"
         onEnded={finishIntro}
         onError={finishIntro}
-        className="h-full w-full object-cover sm:object-contain"
+        className="h-[100dvh] w-screen object-cover"
       />
 
       <button
