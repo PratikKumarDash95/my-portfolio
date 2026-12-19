@@ -10,6 +10,7 @@ import Footer from './components/Footer.jsx';
 import CoffeeModal from './components/CoffeeModal.jsx';
 import IntroSplash, { hasSeenIntro } from './components/IntroSplash.jsx';
 import { fetchSiteData, resolveAssetUrl } from './api/client.js';
+import { scrollToPath, toCleanPath } from './utils/nav.js';
 import {
   fallbackSiteConfig,
   fallbackProjects,
@@ -37,6 +38,21 @@ export default function App() {
   useEffect(() => {
     loadSite();
   }, [loadSite]);
+
+  // Keep URLs clean (strip legacy #hashes and support direct /work, /about, /projects, /contact)
+  useEffect(() => {
+    if (window.location.hash) {
+      const clean = toCleanPath(window.location.hash);
+      window.history.replaceState({}, '', clean);
+      scrollToPath(clean, false);
+    } else if (window.location.pathname !== '/') {
+      scrollToPath(window.location.pathname, false);
+    }
+
+    const onPopState = () => scrollToPath(window.location.pathname, true);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const preloadUrls = [
     '/logo.png',

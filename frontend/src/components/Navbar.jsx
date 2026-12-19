@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { handleNavClick, toCleanPath } from '../utils/nav.js';
 
 export function CodeMark({ className = 'h-8 w-auto' }) {
   return (
@@ -37,7 +38,8 @@ export default function Navbar({ data }) {
     >
       <div className="mx-auto flex h-[60px] w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 md:h-[70px] md:px-12 lg:px-16">
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => handleNavClick(e, '/')}
           aria-label="Home"
           className="flex items-center gap-3 text-white transition-opacity hover:opacity-80"
         >
@@ -48,7 +50,8 @@ export default function Navbar({ data }) {
           {links.map((link) => (
             <a
               key={`${link.label}-${link.href}`}
-              href={link.href}
+              href={toCleanPath(link.href)}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="text-[15px] font-medium tracking-[0.01em] text-neutral-100 transition-colors duration-200 hover:text-[#dc142c]"
             >
               {link.label}
@@ -58,7 +61,8 @@ export default function Navbar({ data }) {
 
         <div className="flex items-center gap-4">
           <a
-            href={ctaHref}
+            href={toCleanPath(ctaHref)}
+            onClick={(e) => handleNavClick(e, ctaHref)}
             className="hidden rounded-[8px] bg-[#dc142c] px-6 py-2.5 text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#b91024] hover:shadow-[0_0_24px_rgba(220,20,44,0.45)] md:inline-flex"
           >
             {ctaLabel}
@@ -88,16 +92,22 @@ export default function Navbar({ data }) {
               {links.map((link) => (
                 <a
                   key={`${link.label}-${link.href}`}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  href={toCleanPath(link.href)}
+                  onClick={(e) => {
+                    setMenuOpen(false);
+                    handleNavClick(e, link.href);
+                  }}
                   className="rounded-lg px-3 py-2.5 text-base font-medium text-neutral-100 transition hover:bg-white/5 hover:text-[#dc142c]"
                 >
                   {link.label}
                 </a>
               ))}
               <a
-                href={ctaHref}
-                onClick={() => setMenuOpen(false)}
+                href={toCleanPath(ctaHref)}
+                onClick={(e) => {
+                  setMenuOpen(false);
+                  handleNavClick(e, ctaHref);
+                }}
                 className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#dc142c] px-5 py-2.5 text-base font-semibold text-white transition hover:bg-[#b91024]"
               >
                 {ctaLabel}

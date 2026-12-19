@@ -1,5 +1,6 @@
 import { Coffee } from 'lucide-react';
 import { resolveAssetUrl } from '../api/client.js';
+import { handleNavClick, toCleanPath } from '../utils/nav.js';
 
 export default function Hero({ data, coffee, onOpenCoffee }) {
   const line1 = data?.headlineLine1 ?? 'BUILT TO';
@@ -83,7 +84,8 @@ export default function Hero({ data, coffee, onOpenCoffee }) {
             </button>
           ) : (
             <a
-              href={ctaHref}
+              href={toCleanPath(ctaHref)}
+              onClick={(e) => handleNavClick(e, ctaHref)}
               className="mt-6 inline-flex items-center justify-center rounded-[8px] bg-[#dc142c] px-7 py-3 text-[15px] font-semibold text-white shadow-[0_8px_30px_rgba(220,20,44,0.38)] transition-all duration-200 hover:bg-[#b91024] hover:shadow-[0_10px_36px_rgba(220,20,44,0.55)]"
             >
               {ctaLabel}
