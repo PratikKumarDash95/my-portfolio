@@ -20,7 +20,7 @@ export default function Footer({ data, coffee, onOpenAdmin, onOpenCoffee }) {
     <footer className="border-t border-white/10 bg-[#050505] py-10">
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-12 lg:px-16">
         <a href="#top" className="flex items-center gap-3 text-white transition hover:text-[#dc142c]">
-          <CodeMark className="h-5 w-8" />
+          <CodeMark className="h-7 w-auto" />
           <span className="text-sm font-semibold tracking-wide">{brandName}</span>
         </a>
 
