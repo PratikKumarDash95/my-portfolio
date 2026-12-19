@@ -4,9 +4,13 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB, getDBStatus } from './config/db.js';
+import siteRouter from './routes/site.js';
 import projectsRouter from './routes/projects.js';
 import certificationsRouter from './routes/certifications.js';
 import contactRouter from './routes/contact.js';
+import coffeeRouter from './routes/coffee.js';
+import authRouter, { ensureAdminFromEnv } from './routes/auth.js';
+import adminRouter from './routes/admin.js';
 
 dotenv.config();
 
@@ -16,9 +20,18 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const allowedOrigins = CLIENT_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean);
 
-app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
-app.use(express.json({ limit: '1mb' }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error('Origin not allowed by CORS'));
+    },
+    credentials: true,
+  })
+);
+app.use(express.json({ limit: '8mb' }));
 
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -29,9 +42,17 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+app.use('/api/site', siteRouter);
 app.use('/api/projects', projectsRouter);
 app.use('/api/certifications', certificationsRouter);
 app.use('/api/contact', contactRouter);
+app.use('/api/coffee', coffeeRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/admin', adminRouter);
+
+// Serve uploaded images even in production
+const publicDir = path.resolve(__dirname, '../../public');
+app.use('/uploads', express.static(path.join(publicDir, 'uploads')));
 
 // Serve built React client in production
 const clientDist = path.resolve(__dirname, '../../client/dist');
@@ -44,6 +65,7 @@ app.get('/{*splat}', (req, res, next) => {
 });
 
 await connectDB();
+await ensureAdminFromEnv();
 
 app.listen(PORT, () => {
   console.log(`[Server] Listening on http://localhost:${PORT}`);

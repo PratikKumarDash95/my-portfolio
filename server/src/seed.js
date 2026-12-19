@@ -1,8 +1,14 @@
 import dotenv from 'dotenv';
 import { connectDB, getDBStatus } from './config/db.js';
+import SiteConfig from './models/SiteConfig.js';
 import Project from './models/Project.js';
 import Certification from './models/Certification.js';
-import { defaultProjects, defaultCertifications } from './data/seedData.js';
+import {
+  defaultSiteConfig,
+  defaultProjects,
+  defaultCertifications,
+} from './data/seedData.js';
+import { ensureAdminFromEnv } from './routes/auth.js';
 
 dotenv.config();
 
@@ -13,13 +19,23 @@ async function seed() {
     process.exit(1);
   }
 
+  await SiteConfig.findOneAndUpdate(
+    { key: 'main' },
+    { $set: defaultSiteConfig },
+    { upsert: true, new: true }
+  );
+
   await Project.deleteMany({});
   await Project.insertMany(defaultProjects);
 
   await Certification.deleteMany({});
   await Certification.insertMany(defaultCertifications);
 
-  console.log(`[Seed] Inserted ${defaultProjects.length} projects and ${defaultCertifications.length} certifications.`);
+  await ensureAdminFromEnv();
+
+  console.log(
+    `[Seed] Synced SiteConfig, ${defaultProjects.length} projects, and ${defaultCertifications.length} certifications.`
+  );
   process.exit(0);
 }
 

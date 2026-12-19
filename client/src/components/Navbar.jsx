@@ -2,13 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
-const navLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export function CodeMark({ className = 'h-7 w-7' }) {
   return (
     <svg
@@ -29,7 +22,11 @@ export function CodeMark({ className = 'h-7 w-7' }) {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ data }) {
+  const links = data?.links || [];
+  const ctaLabel = data?.ctaLabel || 'Hire Me';
+  const ctaHref = data?.ctaHref || '#contact';
+
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -51,16 +48,16 @@ export default function Navbar() {
       <div className="mx-auto flex h-[70px] w-full max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-16">
         <a
           href="#top"
-          aria-label="Pratik Kumar Dash Home"
+          aria-label="Home"
           className="flex items-center gap-3 text-white transition-opacity hover:opacity-80"
         >
           <CodeMark className="h-6 w-9" />
         </a>
 
         <nav className="hidden items-center gap-10 md:flex lg:gap-14" aria-label="Primary">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <a
-              key={link.href}
+              key={`${link.label}-${link.href}`}
               href={link.href}
               className="text-[15px] font-medium tracking-[0.01em] text-neutral-100 transition-colors duration-200 hover:text-[#dc142c]"
             >
@@ -71,10 +68,10 @@ export default function Navbar() {
 
         <div className="flex items-center gap-4">
           <a
-            href="#contact"
+            href={ctaHref}
             className="hidden rounded-[8px] bg-[#dc142c] px-6 py-2.5 text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#b91024] hover:shadow-[0_0_24px_rgba(220,20,44,0.45)] md:inline-flex"
           >
-            Hire Me
+            {ctaLabel}
           </a>
 
           <button
@@ -98,9 +95,9 @@ export default function Navbar() {
             className="overflow-hidden border-t border-white/10 bg-[#08080a] md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <a
-                  key={link.href}
+                  key={`${link.label}-${link.href}`}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-lg px-3 py-2.5 text-base font-medium text-neutral-100 transition hover:bg-white/5 hover:text-[#dc142c]"
@@ -109,11 +106,11 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href={ctaHref}
                 onClick={() => setMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#dc142c] px-5 py-2.5 text-base font-semibold text-white transition hover:bg-[#b91024]"
               >
-                Hire Me
+                {ctaLabel}
               </a>
             </div>
           </motion.div>

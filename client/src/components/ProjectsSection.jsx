@@ -4,7 +4,7 @@ import { ArrowUpRight, Github, Database } from 'lucide-react';
 
 const categories = ['All', 'AI / ML', 'IoT', 'Full-Stack'];
 
-export default function ProjectsSection({ projects, source }) {
+export default function ProjectsSection({ section, projects, source }) {
   const [activeCategory, setActiveCategory] = useState('All');
 
   const visibleProjects = useMemo(() => {
@@ -22,7 +22,7 @@ export default function ProjectsSection({ projects, source }) {
           <div>
             <div className="flex items-center gap-3">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
-                Selected Work
+                {section?.eyebrow || 'Selected Work'}
               </p>
               {source === 'mongodb' && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
@@ -32,7 +32,7 @@ export default function ProjectsSection({ projects, source }) {
               )}
             </div>
             <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
-              Featured Projects
+              {section?.title || 'Featured Projects'}
             </h2>
           </div>
 

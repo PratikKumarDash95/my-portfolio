@@ -10,7 +10,10 @@ const initialForm = {
   message: '',
 };
 
-export default function ContactSection() {
+export default function ContactSection({ data }) {
+  const email = data?.email || 'pratikdash9938@gmail.com';
+  const location = data?.location || 'Centurion University, Bhubaneswar, Odisha';
+
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ type: 'idle', text: '' });
 
@@ -57,19 +60,20 @@ export default function ContactSection() {
             className="lg:col-span-5"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
-              Contact
+              {data?.eyebrow || 'Contact'}
             </p>
             <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
-              Let&apos;s Build Together
+              {data?.title || "Let's Build Together"}
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-400">
-              Available for full-stack roles, freelance engineering, and ambitious product builds.
-              Send a message and it routes directly to my Express &amp; MongoDB API.
-            </p>
+            {data?.description && (
+              <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-400">
+                {data.description}
+              </p>
+            )}
 
             <div className="mt-9 space-y-4">
               <a
-                href="mailto:pratikdash9938@gmail.com"
+                href={`mailto:${email}`}
                 className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#0b0b0d] p-4 transition hover:border-[#dc142c]/50"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#dc142c]/15 text-[#dc142c]">
@@ -79,7 +83,7 @@ export default function ContactSection() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
                     Email
                   </p>
-                  <p className="text-sm font-medium text-white">pratikdash9938@gmail.com</p>
+                  <p className="text-sm font-medium text-white">{email}</p>
                 </div>
               </a>
 
@@ -91,9 +95,7 @@ export default function ContactSection() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
                     Location
                   </p>
-                  <p className="text-sm font-medium text-white">
-                    Centurion University, Bhubaneswar, Odisha
-                  </p>
+                  <p className="text-sm font-medium text-white">{location}</p>
                 </div>
               </div>
             </div>

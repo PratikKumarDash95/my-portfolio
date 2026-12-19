@@ -1,3 +1,112 @@
+export const fallbackSiteConfig = {
+  navbar: {
+    ctaLabel: 'Hire Me',
+    ctaHref: '#contact',
+    links: [
+      { label: 'Work', href: '#work' },
+      { label: 'About', href: '#about' },
+      { label: 'Projects', href: '#projects' },
+      { label: 'Contact', href: '#contact' },
+    ],
+  },
+  hero: {
+    headlineLine1: 'BUILT TO',
+    headlineLine2: 'SHIP',
+    subtitle: 'Systems, APIs & interfaces.',
+    ctaLabel: 'Hire Me',
+    ctaHref: '#contact',
+    bgImage: '/hero-bg.jpg',
+    portraitImage: '/portrait.png',
+    showRedGlow: true,
+  },
+  work: {
+    eyebrow: 'What I Build',
+    title: 'Engineering Focus',
+    description:
+      'Focused on shipping dependable software end-to-end — from database schemas and APIs to responsive frontends and connected IoT rigs.',
+    capabilities: [
+      {
+        number: '01',
+        title: 'Full-Stack Web Systems',
+        description:
+          'End-to-end MERN applications architected for speed, clean state management, and production deployment.',
+        stack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
+      },
+      {
+        number: '02',
+        title: 'APIs & Data Pipelines',
+        description:
+          'Structured REST APIs, authentication flows, schema design, and third-party service integrations that scale cleanly.',
+        stack: ['Node.js', 'FastAPI', 'Mongoose', 'Firebase'],
+      },
+      {
+        number: '03',
+        title: 'Interfaces & Motion',
+        description:
+          'High-contrast, responsive interfaces crafted with modern Tailwind systems and crisp micro-interactions.',
+        stack: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
+      },
+      {
+        number: '04',
+        title: 'AI & Connected Hardware',
+        description:
+          'Applied ML diagnostics and ESP32 sensor systems wired straight to live web dashboards and alert channels.',
+        stack: ['TensorFlow', 'NLP', 'ESP32', 'Twilio'],
+      },
+    ],
+  },
+  about: {
+    eyebrow: 'About',
+    name: 'Pratik Kumar Dash',
+    bio1: "I'm a full-stack developer building systems, APIs, and crisp web interfaces with the MERN stack — blending clean engineering fundamentals with applied AI and connected IoT hardware.",
+    bio2: 'From rapid hackathon prototypes to scalable web applications backed by MongoDB, Express, React, and Node.js, I care about software that feels sharp and ships reliably.',
+    university: 'Centurion University (CUTM)',
+    location: 'Bhubaneswar, Odisha, India',
+    universityLogo: '/cutm.png',
+    skillGroups: [
+      { label: 'MERN Core', items: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JavaScript'] },
+      { label: 'Frontend & UI', items: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Responsive Design'] },
+      { label: 'Backend, Cloud & AI', items: ['FastAPI', 'Firebase', 'REST APIs', 'TensorFlow', 'NLP'] },
+      { label: 'Embedded & Tools', items: ['ESP32', 'C++', 'MFRC522', 'MQ Sensors', 'Twilio', 'Git'] },
+    ],
+  },
+  projectsSection: {
+    eyebrow: 'Selected Work',
+    title: 'Featured Projects',
+  },
+  certificationsSection: {
+    eyebrow: 'Credentials',
+    title: 'Certifications & Hackathons',
+    subtitle: 'Click any credential to inspect it full-size.',
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: "Let's Build Together",
+    description:
+      'Available for full-stack roles, freelance engineering, and ambitious product builds. Send a message and it routes directly to my Express & MongoDB API.',
+    email: 'pratikdash9938@gmail.com',
+    location: 'Centurion University, Bhubaneswar, Odisha',
+  },
+  footer: {
+    brandName: 'Pratik Kumar Dash',
+    copyrightText: 'Built with the MERN stack.',
+    socials: [
+      { label: 'GitHub', href: 'https://github.com', icon: 'github' },
+      { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
+      { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+      { label: 'Email', href: 'mailto:pratikdash9938@gmail.com', icon: 'mail' },
+    ],
+  },
+  coffee: {
+    enabled: true,
+    buttonLabel: 'Buy Me a Coffee',
+    title: 'Fuel the Next Build',
+    subtitle: 'If my work helped or inspired you, buy me a coffee via Razorpay.',
+    unitPrice: 99,
+    presets: [1, 3, 5],
+  },
+};
+
 export const fallbackProjects = [
   {
     title: 'AI Health Diagnoser',
@@ -13,6 +122,7 @@ export const fallbackProjects = [
     repoUrl: 'https://github.com/your-ai-health',
     liveUrl: '',
     featured: true,
+    order: 1,
   },
   {
     title: 'IoT Smart Attendance',
@@ -28,6 +138,7 @@ export const fallbackProjects = [
     repoUrl: 'https://github.com/your-iot-attendance',
     liveUrl: '',
     featured: true,
+    order: 2,
   },
   {
     title: 'NeoFuturistic Smart Lock',
@@ -43,66 +154,17 @@ export const fallbackProjects = [
     repoUrl: 'https://github.com/your-smart-lock',
     liveUrl: '',
     featured: true,
+    order: 3,
   },
 ];
 
 export const fallbackCertifications = [
-  { title: 'Achievement Certificate 01', issuer: 'Competition & Workshop', image: '/cft1.png', category: 'Achievement' },
-  { title: 'Achievement Certificate 02', issuer: 'Competition & Workshop', image: '/cft2.png', category: 'Achievement' },
-  { title: 'AI-Thon', issuer: 'Hackathon', image: '/aithon.png', category: 'Hackathon' },
-  { title: 'Tri-Thon', issuer: 'Hackathon', image: '/trithon.png', category: 'Hackathon' },
-  { title: 'NxtWave', issuer: 'NxtWave CCBP', image: '/nxtwave.png', category: 'Training' },
-  { title: 'Cybersecurity Program', issuer: 'RF Cyber', image: '/rfcyber.png', category: 'Certification' },
-  { title: 'Data Science Program', issuer: 'RF Data', image: '/rfdata.png', category: 'Certification' },
-  { title: 'Recognition Badge', issuer: 'Event Participation', image: '/d3.jpg', category: 'Recognition' },
-];
-
-export const coreCapabilities = [
-  {
-    number: '01',
-    title: 'Full-Stack Web Systems',
-    description:
-      'End-to-end MERN applications architected for speed, clean state management, and production deployment.',
-    stack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
-  },
-  {
-    number: '02',
-    title: 'APIs & Data Pipelines',
-    description:
-      'Structured REST APIs, authentication flows, schema design, and third-party service integrations that scale cleanly.',
-    stack: ['Node.js', 'FastAPI', 'Mongoose', 'Firebase'],
-  },
-  {
-    number: '03',
-    title: 'Interfaces & Motion',
-    description:
-      'High-contrast, responsive interfaces crafted with modern Tailwind systems and crisp micro-interactions.',
-    stack: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
-  },
-  {
-    number: '04',
-    title: 'AI & Connected Hardware',
-    description:
-      'Applied ML diagnostics and ESP32 sensor systems wired straight to live web dashboards and alert channels.',
-    stack: ['TensorFlow', 'NLP', 'ESP32', 'Twilio'],
-  },
-];
-
-export const skillGroups = [
-  {
-    label: 'MERN Core',
-    items: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JavaScript'],
-  },
-  {
-    label: 'Frontend & UI',
-    items: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Responsive Design'],
-  },
-  {
-    label: 'Backend, Cloud & AI',
-    items: ['FastAPI', 'Firebase', 'REST APIs', 'TensorFlow', 'NLP'],
-  },
-  {
-    label: 'Embedded & Tools',
-    items: ['ESP32', 'C++', 'MFRC522', 'MQ Sensors', 'Twilio', 'Git'],
-  },
+  { title: 'Achievement Certificate 01', issuer: 'Competition & Workshop', image: '/cft1.png', category: 'Achievement', order: 1 },
+  { title: 'Achievement Certificate 02', issuer: 'Competition & Workshop', image: '/cft2.png', category: 'Achievement', order: 2 },
+  { title: 'AI-Thon', issuer: 'Hackathon', image: '/aithon.png', category: 'Hackathon', order: 3 },
+  { title: 'Tri-Thon', issuer: 'Hackathon', image: '/trithon.png', category: 'Hackathon', order: 4 },
+  { title: 'NxtWave', issuer: 'NxtWave CCBP', image: '/nxtwave.png', category: 'Training', order: 5 },
+  { title: 'Cybersecurity Program', issuer: 'RF Cyber', image: '/rfcyber.png', category: 'Certification', order: 6 },
+  { title: 'Data Science Program', issuer: 'RF Data', image: '/rfdata.png', category: 'Certification', order: 7 },
+  { title: 'Recognition Badge', issuer: 'Event Participation', image: '/d3.jpg', category: 'Recognition', order: 8 },
 ];

@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { coreCapabilities } from '../data/fallback.js';
 
-export default function WorkSection() {
+export default function WorkSection({ data }) {
+  const capabilities = data?.capabilities || [];
+
   return (
     <section
       id="work"
@@ -13,22 +14,23 @@ export default function WorkSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
-              What I Build
+              {data?.eyebrow || 'What I Build'}
             </p>
             <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
-              Engineering Focus
+              {data?.title || 'Engineering Focus'}
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-neutral-400 md:text-base">
-            Focused on shipping dependable software end-to-end — from database schemas and APIs to
-            responsive frontends and connected IoT rigs.
-          </p>
+          {data?.description && (
+            <p className="max-w-md text-sm leading-relaxed text-neutral-400 md:text-base">
+              {data.description}
+            </p>
+          )}
         </div>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {coreCapabilities.map((item, idx) => (
+          {capabilities.map((item, idx) => (
             <motion.article
-              key={item.number}
+              key={`${item.number}-${item.title}-${idx}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -46,7 +48,7 @@ export default function WorkSection() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {item.stack.map((tech) => (
+                {(item.stack || []).map((tech) => (
                   <span
                     key={tech}
                     className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-neutral-300"

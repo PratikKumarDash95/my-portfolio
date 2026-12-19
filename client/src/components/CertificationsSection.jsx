@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Expand } from 'lucide-react';
+import { resolveAssetUrl } from '../api/client.js';
 
-export default function CertificationsSection({ certifications }) {
+export default function CertificationsSection({ section, certifications }) {
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
@@ -22,22 +23,22 @@ export default function CertificationsSection({ certifications }) {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#dc142c]">
-              Credentials
+              {section?.eyebrow || 'Credentials'}
             </p>
             <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-white sm:text-4xl md:text-5xl">
-              Certifications &amp; Hackathons
+              {section?.title || 'Certifications & Hackathons'}
             </h2>
           </div>
-          <p className="max-w-md text-sm text-neutral-400 md:text-base">
-            Click any credential to inspect it full-size.
-          </p>
+          {section?.subtitle && (
+            <p className="max-w-md text-sm text-neutral-400 md:text-base">{section.subtitle}</p>
+          )}
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {certifications.map((cert, idx) => (
             <motion.button
               type="button"
-              key={cert._id || cert.image}
+              key={cert._id || `${cert.image}-${idx}`}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -47,7 +48,7 @@ export default function CertificationsSection({ certifications }) {
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-black p-2.5">
                 <img
-                  src={cert.image}
+                  src={resolveAssetUrl(cert.image)}
                   alt={cert.title}
                   loading="lazy"
                   className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-105"
@@ -97,7 +98,7 @@ export default function CertificationsSection({ certifications }) {
               </button>
               <div className="flex max-h-[75vh] items-center justify-center rounded-xl bg-black p-2">
                 <img
-                  src={selected.image}
+                  src={resolveAssetUrl(selected.image)}
                   alt={selected.title}
                   className="max-h-[72vh] w-auto rounded-lg object-contain"
                 />
