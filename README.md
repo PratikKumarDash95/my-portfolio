@@ -1,12 +1,52 @@
-# React + Vite
+# Pratik Kumar Dash — MERN Stack Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Modern dark crimson developer portfolio built with the **MERN stack** (MongoDB, Express.js, React, Node.js).
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+my-portfolio/
+├── public/        # Preserved original assets + hero-bg.jpg + transparent portrait.png
+├── client/        # React 19 + Vite 6 + Tailwind CSS v4 + Framer Motion
+├── server/        # Express 5 + Mongoose (MongoDB) REST API
+└── package.json   # Root scripts to install, run, and build both apps
+```
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Install dependencies:
+   ```bash
+   npm run install:all
+   ```
+
+2. Configure backend environment (optional if running with fallback data):
+   Copy `server/.env.example` to `server/.env` and set your `MONGODB_URI`.
+
+3. Seed MongoDB (once connected):
+   ```bash
+   npm run seed
+   ```
+
+4. Start client + server together:
+   ```bash
+   npm run dev
+   ```
+   - Frontend: `http://localhost:5173`
+   - Backend API: `http://localhost:5000`
+   - Health check: `http://localhost:5000/api/health`
+
+## Production Build
+
+```bash
+npm run build
+npm run start
+```
+The Express server serves the built React app from `client/dist`.
+
+## API Endpoints
+
+- `GET /api/health` — API and MongoDB connection status
+- `GET /api/projects` — List projects (from MongoDB, or fallback seed data if offline)
+- `POST /api/projects` — Create a project (requires connected MongoDB)
+- `GET /api/certifications` — List certifications
+- `POST /api/contact` — Validate and persist contact form inquiries
