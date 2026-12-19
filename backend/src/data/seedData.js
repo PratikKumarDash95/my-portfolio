@@ -1,4 +1,5 @@
-export const fallbackSiteConfig = {
+export const defaultSiteConfig = {
+  key: 'main',
   navbar: {
     ctaLabel: 'Hire Me',
     ctaHref: '#contact',
@@ -12,7 +13,7 @@ export const fallbackSiteConfig = {
   hero: {
     headlineLine1: 'BUILT TO',
     headlineLine2: 'SHIP',
-    subtitle: 'Systems, APIs & interfaces.',
+    subtitle: '',
     ctaLabel: 'Hire Me',
     ctaHref: '#contact',
     bgImage: '/hero-bg.jpg',
@@ -107,7 +108,7 @@ export const fallbackSiteConfig = {
   },
 };
 
-export const fallbackProjects = [
+export const defaultProjects = [
   {
     title: 'AI Health Diagnoser',
     category: 'AI / ML',
@@ -158,7 +159,7 @@ export const fallbackProjects = [
   },
 ];
 
-export const fallbackCertifications = [
+export const defaultCertifications = [
   { title: 'Achievement Certificate 01', issuer: 'Competition & Workshop', image: '/cft1.png', category: 'Achievement', order: 1 },
   { title: 'Achievement Certificate 02', issuer: 'Competition & Workshop', image: '/cft2.png', category: 'Achievement', order: 2 },
   { title: 'AI-Thon', issuer: 'Hackathon', image: '/aithon.png', category: 'Hackathon', order: 3 },

@@ -1,18 +1,21 @@
 # Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
+frontend/node_modules/
+backend/node_modules/
+admin/node_modules/
 
 # Build output
 dist/
-client/dist/
+frontend/dist/
+admin/dist/
 build/
 
 # Environment variables
 .env
 .env.local
-server/.env
-client/.env
+backend/.env
+frontend/.env
+admin/.env
 
 # Logs
 *.log

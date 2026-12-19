@@ -19,7 +19,8 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const CLIENT_ORIGIN =
+  process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:5174';
 const allowedOrigins = CLIENT_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean);
 
 app.use(
@@ -54,8 +55,8 @@ app.use('/api/admin', adminRouter);
 const publicDir = path.resolve(__dirname, '../../public');
 app.use('/uploads', express.static(path.join(publicDir, 'uploads')));
 
-// Serve built React client in production
-const clientDist = path.resolve(__dirname, '../../client/dist');
+// Serve built React frontend in production
+const clientDist = path.resolve(__dirname, '../../frontend/dist');
 app.use(express.static(clientDist));
 app.get('/{*splat}', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();

@@ -2,15 +2,18 @@
   "name": "pratik-portfolio-mern",
   "private": true,
   "version": "1.0.0",
-  "description": "Pratik Kumar Dash — MERN Stack Developer Portfolio",
+  "description": "Pratik Kumar Dash — 3-App Deployment (backend, frontend, admin)",
   "scripts": {
-    "install:all": "npm install && npm --prefix client install && npm --prefix server install",
-    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"red,white\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "dev:client": "npm --prefix client run dev",
-    "dev:server": "npm --prefix server run dev",
-    "build": "npm --prefix client run build",
-    "start": "npm --prefix server run start",
-    "seed": "npm --prefix server run seed"
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install && npm --prefix admin install",
+    "dev": "concurrently -n \"BACKEND,FRONTEND,ADMIN\" -c \"red,white,yellow\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\" \"npm --prefix admin run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "build": "npm --prefix frontend run build && npm --prefix admin run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:admin": "npm --prefix admin run build",
+    "start": "npm --prefix backend run start",
+    "seed": "npm --prefix backend run seed"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

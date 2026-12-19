@@ -4,7 +4,7 @@ import { resolveAssetUrl } from '../api/client.js';
 export default function Hero({ data, coffee, onOpenCoffee }) {
   const line1 = data?.headlineLine1 ?? 'BUILT TO';
   const line2 = data?.headlineLine2 ?? 'SHIP';
-  const subtitle = data?.subtitle ?? 'Systems, APIs & interfaces.';
+  const subtitle = data?.subtitle ?? '';
   const coffeeLabel = coffee?.buttonLabel || 'Buy Me a Coffee';
   const coffeeEnabled = coffee?.enabled !== false;
   const ctaLabel = data?.ctaLabel ?? 'Hire Me';
@@ -66,9 +66,11 @@ export default function Hero({ data, coffee, onOpenCoffee }) {
             )}
           </h1>
 
-          <p className="mt-4 text-[clamp(1rem,1.4vw,1.3rem)] font-normal leading-snug text-neutral-100 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="mt-4 text-[clamp(1rem,1.4vw,1.3rem)] font-normal leading-snug text-neutral-100 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              {subtitle}
+            </p>
+          )}
 
           {coffeeEnabled && onOpenCoffee ? (
             <button

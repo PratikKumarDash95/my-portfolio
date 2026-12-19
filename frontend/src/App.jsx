@@ -8,7 +8,6 @@ import CertificationsSection from './components/CertificationsSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import Footer from './components/Footer.jsx';
 import CoffeeModal from './components/CoffeeModal.jsx';
-import AdminPanel from './components/admin/AdminPanel.jsx';
 import { fetchSiteData } from './api/client.js';
 import {
   fallbackSiteConfig,
@@ -16,8 +15,9 @@ import {
   fallbackCertifications,
 } from './data/fallback.js';
 
+const ADMIN_URL = (import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174').replace(/\/$/, '');
+
 export default function App() {
-  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [siteConfig, setSiteConfig] = useState(fallbackSiteConfig);
   const [projects, setProjects] = useState(fallbackProjects);
   const [projectSource, setProjectSource] = useState('fallback');
@@ -35,29 +35,6 @@ export default function App() {
   useEffect(() => {
     loadSite();
   }, [loadSite]);
-
-  useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname);
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const navigate = useCallback((to) => {
-    if (window.location.pathname !== to) {
-      window.history.pushState({}, '', to);
-      setPathname(to);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-  }, []);
-
-  if (pathname.startsWith('/admin')) {
-    return (
-      <AdminPanel
-        onNavigateHome={() => navigate('/')}
-        onSiteUpdated={loadSite}
-      />
-    );
-  }
 
   return (
     <div className="min-h-screen bg-[#050505] text-white">
@@ -84,7 +61,9 @@ export default function App() {
       <Footer
         data={siteConfig.footer}
         coffee={siteConfig.coffee}
-        onOpenAdmin={() => navigate('/admin')}
+        onOpenAdmin={() => {
+          window.open(ADMIN_URL, '_blank', 'noopener,noreferrer');
+        }}
         onOpenCoffee={() => setCoffeeOpen(true)}
       />
 

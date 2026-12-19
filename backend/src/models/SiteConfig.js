@@ -50,7 +50,7 @@ const siteConfigSchema = new mongoose.Schema(
     hero: {
       headlineLine1: { type: String, default: 'BUILT TO' },
       headlineLine2: { type: String, default: 'SHIP' },
-      subtitle: { type: String, default: 'Systems, APIs & interfaces.' },
+      subtitle: { type: String, default: '' },
       ctaLabel: { type: String, default: 'Hire Me' },
       ctaHref: { type: String, default: '#contact' },
       bgImage: { type: String, default: '/hero-bg.jpg' },
