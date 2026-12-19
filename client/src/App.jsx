@@ -9,7 +9,6 @@ import ContactSection from './components/ContactSection.jsx';
 import Footer from './components/Footer.jsx';
 import CoffeeModal from './components/CoffeeModal.jsx';
 import AdminPanel from './components/admin/AdminPanel.jsx';
-import { Coffee } from 'lucide-react';
 import { fetchSiteData } from './api/client.js';
 import {
   fallbackSiteConfig,
@@ -64,7 +63,11 @@ export default function App() {
     <div className="min-h-screen bg-[#050505] text-white">
       <Navbar data={siteConfig.navbar} />
       <main>
-        <Hero data={siteConfig.hero} />
+        <Hero
+          data={siteConfig.hero}
+          coffee={siteConfig.coffee}
+          onOpenCoffee={() => setCoffeeOpen(true)}
+        />
         <WorkSection data={siteConfig.work} />
         <AboutSection data={siteConfig.about} />
         <ProjectsSection
@@ -86,26 +89,12 @@ export default function App() {
       />
 
       {siteConfig.coffee?.enabled !== false && (
-        <>
-          <button
-            type="button"
-            onClick={() => setCoffeeOpen(true)}
-            aria-label={siteConfig.coffee?.buttonLabel || 'Buy Me a Coffee'}
-            className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#dc142c]/60 bg-[#0b0b0e]/90 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(220,20,44,0.35)] backdrop-blur-md transition hover:scale-105 hover:bg-[#dc142c]"
-          >
-            <Coffee className="h-4 w-4 text-[#ff4d63]" />
-            <span className="hidden sm:inline">
-              {siteConfig.coffee?.buttonLabel || 'Buy Me a Coffee'}
-            </span>
-          </button>
-
-          <CoffeeModal
-            open={coffeeOpen}
-            onClose={() => setCoffeeOpen(false)}
-            config={siteConfig.coffee}
-            ownerName={siteConfig.about?.name || 'Pratik Kumar Dash'}
-          />
-        </>
+        <CoffeeModal
+          open={coffeeOpen}
+          onClose={() => setCoffeeOpen(false)}
+          config={siteConfig.coffee}
+          ownerName={siteConfig.about?.name || 'Pratik Kumar Dash'}
+        />
       )}
     </div>
   );

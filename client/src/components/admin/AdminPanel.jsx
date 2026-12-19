@@ -614,7 +614,9 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                     </p>
                     <p className="mt-1.5 text-xs text-neutral-200">{config.hero?.subtitle}</p>
                     <span className="mt-2 inline-block rounded bg-[#dc142c] px-3 py-1 text-[11px] font-semibold">
-                      {config.hero?.ctaLabel}
+                      {config.coffee?.enabled !== false
+                        ? config.coffee?.buttonLabel || 'Buy Me a Coffee'
+                        : config.hero?.ctaLabel}
                     </span>
                   </div>
                 </div>

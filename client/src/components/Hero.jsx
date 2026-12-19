@@ -1,9 +1,12 @@
+import { Coffee } from 'lucide-react';
 import { resolveAssetUrl } from '../api/client.js';
 
-export default function Hero({ data }) {
+export default function Hero({ data, coffee, onOpenCoffee }) {
   const line1 = data?.headlineLine1 ?? 'BUILT TO';
   const line2 = data?.headlineLine2 ?? 'SHIP';
   const subtitle = data?.subtitle ?? 'Systems, APIs & interfaces.';
+  const coffeeLabel = coffee?.buttonLabel || 'Buy Me a Coffee';
+  const coffeeEnabled = coffee?.enabled !== false;
   const ctaLabel = data?.ctaLabel ?? 'Hire Me';
   const ctaHref = data?.ctaHref ?? '#contact';
   const bgImage = resolveAssetUrl(data?.bgImage || '/hero-bg.jpg');
@@ -67,12 +70,23 @@ export default function Hero({ data }) {
             {subtitle}
           </p>
 
-          <a
-            href={ctaHref}
-            className="mt-6 inline-flex items-center justify-center rounded-[8px] bg-[#dc142c] px-7 py-3 text-[15px] font-semibold text-white shadow-[0_8px_30px_rgba(220,20,44,0.38)] transition-all duration-200 hover:bg-[#b91024] hover:shadow-[0_10px_36px_rgba(220,20,44,0.55)]"
-          >
-            {ctaLabel}
-          </a>
+          {coffeeEnabled && onOpenCoffee ? (
+            <button
+              type="button"
+              onClick={onOpenCoffee}
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#dc142c] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_8px_30px_rgba(220,20,44,0.38)] transition-all duration-200 hover:bg-[#b91024] hover:shadow-[0_10px_36px_rgba(220,20,44,0.55)]"
+            >
+              <Coffee className="h-4 w-4" />
+              <span>{coffeeLabel}</span>
+            </button>
+          ) : (
+            <a
+              href={ctaHref}
+              className="mt-6 inline-flex items-center justify-center rounded-[8px] bg-[#dc142c] px-7 py-3 text-[15px] font-semibold text-white shadow-[0_8px_30px_rgba(220,20,44,0.38)] transition-all duration-200 hover:bg-[#b91024] hover:shadow-[0_10px_36px_rgba(220,20,44,0.55)]"
+            >
+              {ctaLabel}
+            </a>
+          )}
         </div>
       </div>
     </section>
