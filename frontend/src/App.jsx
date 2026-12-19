@@ -8,7 +8,8 @@ import CertificationsSection from './components/CertificationsSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import Footer from './components/Footer.jsx';
 import CoffeeModal from './components/CoffeeModal.jsx';
-import { fetchSiteData } from './api/client.js';
+import IntroSplash, { hasSeenIntro } from './components/IntroSplash.jsx';
+import { fetchSiteData, resolveAssetUrl } from './api/client.js';
 import {
   fallbackSiteConfig,
   fallbackProjects,
@@ -23,6 +24,7 @@ export default function App() {
   const [projectSource, setProjectSource] = useState('fallback');
   const [certifications, setCertifications] = useState(fallbackCertifications);
   const [coffeeOpen, setCoffeeOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(() => !hasSeenIntro());
 
   const loadSite = useCallback(async () => {
     const res = await fetchSiteData();
@@ -36,8 +38,22 @@ export default function App() {
     loadSite();
   }, [loadSite]);
 
+  const preloadUrls = [
+    '/logo.png',
+    resolveAssetUrl(siteConfig.hero?.bgImage),
+    resolveAssetUrl(siteConfig.hero?.portraitImage),
+    resolveAssetUrl(siteConfig.about?.universityLogo),
+    ...certifications.map((c) => resolveAssetUrl(c.image)),
+  ];
+
   return (
     <div className="min-h-screen bg-[#050505] text-white">
+      {showIntro && (
+        <IntroSplash
+          preloadUrls={preloadUrls}
+          onDone={() => setShowIntro(false)}
+        />
+      )}
       <Navbar data={siteConfig.navbar} />
       <main>
         <Hero
