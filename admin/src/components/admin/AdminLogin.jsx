@@ -24,30 +24,43 @@ export default function AdminLogin({ onSuccess, onBackHome }) {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] px-6 py-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#dc142c]/15 blur-[140px]"
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] px-5 py-12">
+      {/* Blended studio backgrounds */}
+      <img
+        src="/admin-bg-1.jpg"
+        alt=""
+        className="pointer-events-none fixed inset-0 h-full w-full object-cover opacity-85"
       />
+      <img
+        src="/admin-bg-2.jpg"
+        alt=""
+        className="pointer-events-none fixed inset-0 h-full w-full object-cover opacity-35 mix-blend-screen"
+      />
+      <div className="admin-grid-overlay pointer-events-none fixed inset-0" />
 
-      <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#0b0b0d]/95 p-8 shadow-2xl backdrop-blur-md">
-        <div className="flex items-center justify-between">
+      <div className="studio-panel relative w-full max-w-[420px] rounded-2xl p-7 shadow-[0_32px_90px_rgba(0,0,0,0.85)] sm:p-8">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dc142c]/15 text-[#dc142c]">
-              <Lock className="h-5 w-5" />
-            </span>
+            <CodeMark className="h-7 w-auto" />
+            <div className="h-5 w-px bg-white/10" />
             <div>
-              <h1 className="text-xl font-bold text-white">Admin Console</h1>
-              <p className="text-xs text-neutral-400">Portfolio CMS &amp; Controls</p>
+              <h1 className="text-sm font-bold tracking-tight text-white">Studio Console</h1>
+              <p className="text-[11px] text-neutral-400">pratikdash.dev</p>
             </div>
           </div>
-          <CodeMark className="h-5 w-8 text-white/80" />
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-300">
+            <Lock className="h-3 w-3 text-[#dc142c]" />
+            Admin
+          </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="admin-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-400">
-              Admin Email
+            <label
+              htmlFor="admin-email"
+              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-neutral-400"
+            >
+              Email
             </label>
             <input
               id="admin-email"
@@ -56,13 +69,16 @@ export default function AdminLogin({ onSuccess, onBackHome }) {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@yourdomain.com"
-              className="w-full rounded-lg border border-white/10 bg-[#050505] px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition focus:border-[#dc142c]"
+              placeholder="pratikdash9938@gmail.com"
+              className="w-full rounded-lg border border-white/10 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 outline-none transition focus:border-[#dc142c]"
             />
           </div>
 
           <div>
-            <label htmlFor="admin-password" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-400">
+            <label
+              htmlFor="admin-password"
+              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-neutral-400"
+            >
               Password
             </label>
             <input
@@ -73,12 +89,12 @@ export default function AdminLogin({ onSuccess, onBackHome }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter admin password"
-              className="w-full rounded-lg border border-white/10 bg-[#050505] px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition focus:border-[#dc142c]"
+              className="w-full rounded-lg border border-white/10 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 outline-none transition focus:border-[#dc142c]"
             />
           </div>
 
           {error && (
-            <div className="flex items-start gap-2.5 rounded-lg border border-[#dc142c]/40 bg-[#dc142c]/10 px-3.5 py-2.5 text-xs text-[#ff6b7f]">
+            <div className="flex items-start gap-2 rounded-lg border border-[#dc142c]/40 bg-[#dc142c]/10 px-3.5 py-2.5 text-xs text-[#ff6b7f]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -87,7 +103,7 @@ export default function AdminLogin({ onSuccess, onBackHome }) {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#dc142c] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(220,20,44,0.35)] transition hover:bg-[#b91024] disabled:opacity-60"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#dc142c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b91024] disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -95,12 +111,12 @@ export default function AdminLogin({ onSuccess, onBackHome }) {
                 <span>Signing in…</span>
               </>
             ) : (
-              <span>Sign In</span>
+              <span>Sign In to Console</span>
             )}
           </button>
         </form>
 
-        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-neutral-500">
+        <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-neutral-500">
           <button
             type="button"
             onClick={onBackHome}
@@ -109,7 +125,7 @@ export default function AdminLogin({ onSuccess, onBackHome }) {
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Portfolio</span>
           </button>
-          <span>Role: Admin</span>
+          <span className="font-mono text-[10px]">JWT · Scrypt</span>
         </div>
       </div>
     </div>

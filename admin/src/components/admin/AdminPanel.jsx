@@ -24,6 +24,9 @@ import {
   RefreshCw,
   Coffee,
   Send,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Menu,
 } from 'lucide-react';
 import {
   adminApi,
@@ -37,18 +40,35 @@ import { CodeMark } from '../Navbar.jsx';
 import AdminLogin from './AdminLogin.jsx';
 import { Field, TextInput, TextArea, ImagePickerField, inputCls } from './AdminFields.jsx';
 
-const tabs = [
-  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'hero', label: 'Navbar & Hero', icon: PanelTop },
-  { id: 'work', label: 'Work Focus', icon: Briefcase },
-  { id: 'about', label: 'About & Skills', icon: User },
-  { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  { id: 'certifications', label: 'Certifications', icon: Award },
-  { id: 'contact', label: 'Contact & Footer', icon: Mail },
-  { id: 'messages', label: 'Inbox Messages', icon: MessageSquare },
-  { id: 'coffee', label: 'Coffee & Razorpay', icon: Coffee },
-  { id: 'media', label: 'Media Library', icon: ImageIcon },
+const tabGroups = [
+  {
+    group: 'Studio',
+    items: [
+      { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+      { id: 'hero', label: 'Navbar & Hero', icon: PanelTop },
+    ],
+  },
+  {
+    group: 'Content',
+    items: [
+      { id: 'work', label: 'Work Focus', icon: Briefcase },
+      { id: 'about', label: 'About & Skills', icon: User },
+      { id: 'projects', label: 'Projects', icon: FolderGit2 },
+      { id: 'certifications', label: 'Certifications', icon: Award },
+      { id: 'contact', label: 'Contact & Footer', icon: Mail },
+    ],
+  },
+  {
+    group: 'Operations',
+    items: [
+      { id: 'messages', label: 'Inbox Messages', icon: MessageSquare },
+      { id: 'coffee', label: 'Coffee & Razorpay', icon: Coffee },
+      { id: 'media', label: 'Media Library', icon: ImageIcon },
+    ],
+  },
 ];
+
+const allTabs = tabGroups.flatMap((g) => g.items);
 
 const emptyProject = {
   title: '',
@@ -91,7 +111,27 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
   const [editingCert, setEditingCert] = useState(null);
   const [emailComposer, setEmailComposer] = useState(null);
   const [presetsText, setPresetsText] = useState('1, 3, 5');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('admin_sidebar_collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const mediaUploadRef = useRef(null);
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('admin_sidebar_collapsed', next ? '1' : '0');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const notify = useCallback((type, text) => {
     setToast({ type, text });
@@ -365,112 +405,237 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
   }
 
   const dbConnected = overview.database === 'connected';
+  const activeTabMeta = allTabs.find((t) => t.id === activeTab) || allTabs[0];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-40 flex h-[64px] items-center justify-between border-b border-white/10 bg-[#08080a]/95 px-4 backdrop-blur-md md:px-8">
-        <div className="flex items-center gap-3">
-          <CodeMark className="h-5 w-8 text-[#dc142c]" />
-          <span className="font-display text-sm font-bold uppercase tracking-wider text-white">
-            Admin Panel
-          </span>
-          <span
-            className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium sm:inline-flex ${
-              dbConnected
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-            }`}
-          >
-            <Database className="h-3 w-3" />
-            {dbConnected ? 'MongoDB Connected' : 'DB Offline (Read-Only)'}
-          </span>
-        </div>
+    <div className="relative min-h-screen bg-[#050505] text-white">
+      {/* Layered blended studio backgrounds */}
+      <img
+        src="/admin-bg-1.jpg"
+        alt=""
+        className="pointer-events-none fixed inset-0 h-full w-full object-cover opacity-85"
+      />
+      <img
+        src="/admin-bg-2.jpg"
+        alt=""
+        className="pointer-events-none fixed inset-0 h-full w-full object-cover opacity-30 mix-blend-screen"
+      />
+      <div className="admin-grid-overlay pointer-events-none fixed inset-0" />
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={loadAll}
-            title="Refresh data"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-neutral-300 transition hover:border-white/25 hover:text-white"
-          >
-            <RefreshCw className={`h-4 w-4 ${loadingData ? 'animate-spin' : ''}`} />
-          </button>
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome();
-            }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-neutral-200 transition hover:border-[#dc142c]/60 hover:text-white"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">View Site</span>
-          </a>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:border-[#dc142c] hover:text-[#ff6b7f]"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Sign Out</span>
-          </button>
-        </div>
-      </header>
-
-      {/* Toast */}
-      {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#0e0e12] px-4 py-3 text-sm shadow-2xl">
-          {toast.type === 'success' ? (
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-          ) : (
-            <AlertCircle className="h-4 w-4 text-[#ff6b7f]" />
-          )}
-          <span>{toast.text}</span>
-        </div>
+      {/* Mobile Sidebar Backdrop */}
+      {mobileNavOpen && (
+        <div
+          onClick={() => setMobileNavOpen(false)}
+          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm md:hidden"
+        />
       )}
 
-      <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
-        {/* Sidebar */}
-        <aside className="w-full shrink-0 border-b border-white/10 bg-[#070709] p-3 md:min-h-[calc(100vh-64px)] md:w-64 md:border-b-0 md:border-r md:p-4">
-          <nav className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
-                    active
-                      ? 'bg-[#dc142c] text-white shadow-[0_0_20px_rgba(220,20,44,0.3)]'
-                      : 'text-neutral-400 hover:bg-white/[0.04] hover:text-white'
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{tab.label}</span>
-                  {tab.id === 'messages' && messages.length > 0 && (
-                    <span className="ml-auto rounded-full bg-white/20 px-1.5 py-0.5 text-[10px] font-bold">
-                      {messages.length}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+      <div className="relative z-10 flex min-h-screen">
+        {/* Flexible Collapsible Sidebar */}
+        <aside
+          className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-white/[0.08] bg-[#07070a]/88 backdrop-blur-xl transition-all duration-300 md:sticky md:top-0 md:h-screen md:translate-x-0 ${
+            mobileNavOpen ? 'translate-x-0' : '-translate-x-full'
+          } ${sidebarCollapsed ? 'w-[248px] md:w-[68px]' : 'w-[248px]'}`}
+        >
+          {/* Sidebar Brand + Collapse Control */}
+          <div
+            className={`flex h-[60px] shrink-0 items-center border-b border-white/[0.08] px-3.5 ${
+              sidebarCollapsed ? 'justify-between md:justify-center' : 'justify-between'
+            }`}
+          >
+            <div className={`flex items-center gap-2.5 ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+              <CodeMark className="h-6 w-auto" />
+              <div className="leading-none">
+                <span className="block text-xs font-bold tracking-tight text-white">Studio</span>
+                <span className="block font-mono text-[10px] text-neutral-500">v2.0</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              title={sidebarCollapsed ? 'Maximize sidebar' : 'Minimize sidebar'}
+              className="hidden h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-neutral-400 transition hover:border-white/25 hover:text-white md:inline-flex"
+            >
+              {sidebarCollapsed ? (
+                <PanelLeftOpen className="h-4 w-4" />
+              ) : (
+                <PanelLeftClose className="h-4 w-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(false)}
+              aria-label="Close navigation"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-neutral-400 md:hidden"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Grouped Navigation */}
+          <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 py-4">
+            {tabGroups.map((group) => (
+              <div key={group.group}>
+                {!sidebarCollapsed ? (
+                  <p className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
+                    {group.group}
+                  </p>
+                ) : (
+                  <div className="mx-2 mb-2 hidden border-t border-white/[0.06] md:block" />
+                )}
+                <div className="space-y-0.5">
+                  {group.items.map((tab) => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        title={sidebarCollapsed ? tab.label : undefined}
+                        onClick={() => {
+                          setActiveTab(tab.id);
+                          setMobileNavOpen(false);
+                        }}
+                        className={`group relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition ${
+                          sidebarCollapsed ? 'md:justify-center md:px-0' : ''
+                        } ${
+                          active
+                            ? 'bg-white/[0.07] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                            : 'text-neutral-400 hover:bg-white/[0.035] hover:text-neutral-100'
+                        }`}
+                      >
+                        {active && (
+                          <span className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r bg-[#dc142c]" />
+                        )}
+                        <Icon
+                          className={`h-4 w-4 shrink-0 ${
+                            active ? 'text-[#ff4d63]' : 'text-neutral-500 group-hover:text-neutral-300'
+                          }`}
+                        />
+                        <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+                          {tab.label}
+                        </span>
+                        {tab.id === 'messages' && messages.length > 0 && !sidebarCollapsed && (
+                          <span className="ml-auto rounded bg-[#dc142c]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#ff6b7f]">
+                            {messages.length}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
 
-          <div className="mt-6 hidden rounded-xl border border-white/10 bg-[#0b0b0e] p-3.5 text-xs text-neutral-400 md:block">
-            <p className="font-semibold text-white">{adminUser.name}</p>
-            <p className="mt-0.5 truncate">{adminUser.email}</p>
-            <p className="mt-2 inline-block rounded bg-[#dc142c]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ff5c72]">
-              Role: {adminUser.role}
-            </p>
+          {/* Operator Footer */}
+          <div className="shrink-0 border-t border-white/[0.08] p-3">
+            {sidebarCollapsed ? (
+              <div
+                title={`${adminUser.name} (${adminUser.email})`}
+                className="hidden h-9 w-9 mx-auto items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-xs font-bold text-[#ff4d63] md:flex"
+              >
+                {adminUser.name?.slice(0, 2).toUpperCase() || 'PD'}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-black/35 p-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#dc142c]/15 font-mono text-xs font-bold text-[#ff4d63]">
+                  {adminUser.name?.slice(0, 2).toUpperCase() || 'PD'}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-white">{adminUser.name}</p>
+                  <p className="truncate font-mono text-[10px] text-neutral-500">
+                    {adminUser.email}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </aside>
 
-        {/* Main Content */}
-        <main className="flex-1 p-5 md:p-8 lg:p-10">
+        {/* Workspace Column */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          {/* Top Studio Header */}
+          <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-white/[0.08] bg-[#07070a]/75 px-4 backdrop-blur-xl md:px-7">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open navigation"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-neutral-300 md:hidden"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+
+              <div className="flex items-center gap-2 text-xs">
+                <span className="hidden text-neutral-500 sm:inline">Console</span>
+                <span className="hidden text-neutral-600 sm:inline">/</span>
+                <span className="font-semibold text-white">{activeTabMeta.label}</span>
+              </div>
+
+              <span
+                className={`hidden items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[10px] sm:inline-flex ${
+                  dbConnected
+                    ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
+                    : 'border-amber-500/25 bg-amber-500/10 text-amber-300'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    dbConnected ? 'bg-emerald-400' : 'bg-amber-400'
+                  }`}
+                />
+                {dbConnected ? 'MongoDB' : 'Offline'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={loadAll}
+                title="Refresh data"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.02] text-neutral-300 transition hover:border-white/25 hover:text-white"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loadingData ? 'animate-spin' : ''}`} />
+              </button>
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 text-xs font-medium text-neutral-200 transition hover:border-[#dc142c]/60 hover:text-white"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">View Site</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 text-xs font-medium text-neutral-300 transition hover:border-[#dc142c]/60 hover:text-[#ff6b7f]"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </button>
+            </div>
+          </header>
+
+          {/* Toast */}
+          {toast && (
+            <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#0e0e12]/95 px-4 py-3 text-sm shadow-2xl backdrop-blur-md">
+              {toast.type === 'success' ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              ) : (
+                <AlertCircle className="h-4 w-4 text-[#ff6b7f]" />
+              )}
+              <span>{toast.text}</span>
+            </div>
+          )}
+
+          {/* Main Content */}
+          <main className="mx-auto w-full max-w-[1280px] flex-1 p-4 sm:p-6 lg:p-8">
           {!dbConnected && (
             <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -489,51 +654,61 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
           {/* OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div>
-                <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight">
-                  Dashboard Overview
-                </h2>
-                <p className="mt-1 text-sm text-neutral-400">
-                  Control every element of your portfolio through the Express &amp; MongoDB server.
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#dc142c]">
+                    Control Plane
+                  </p>
+                  <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
+                    Portfolio Overview
+                  </h2>
+                </div>
+                <p className="font-mono text-xs text-neutral-500">
+                  Hero: {config.hero?.headlineLine1} {config.hero?.headlineLine2}
                 </p>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {/* Unified Architectural Metric Strip */}
+              <div className="studio-panel grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl sm:grid-cols-5 sm:divide-x sm:divide-y-0">
                 {[
                   { label: 'Projects', value: overview.counts?.projects ?? projects.length, tab: 'projects' },
-                  { label: 'Certifications', value: overview.counts?.certifications ?? certs.length, tab: 'certifications' },
-                  { label: 'Inbox Messages', value: overview.counts?.messages ?? messages.length, tab: 'messages' },
-                  { label: 'Coffee Raised', value: `₹${overview.counts?.totalRaised ?? 0}`, tab: 'coffee' },
-                  { label: 'Media Files', value: overview.counts?.assets ?? assets.length, tab: 'media' },
+                  { label: 'Certificates', value: overview.counts?.certifications ?? certs.length, tab: 'certifications' },
+                  { label: 'Inbox', value: overview.counts?.messages ?? messages.length, tab: 'messages' },
+                  { label: 'Raised', value: `₹${overview.counts?.totalRaised ?? 0}`, tab: 'coffee' },
+                  { label: 'Media', value: overview.counts?.assets ?? assets.length, tab: 'media' },
                 ].map((stat) => (
                   <button
                     key={stat.label}
                     type="button"
                     onClick={() => setActiveTab(stat.tab)}
-                    className="rounded-2xl border border-white/10 bg-[#0b0b0e] p-6 text-left transition hover:border-[#dc142c]/60"
+                    className="group p-5 text-left transition hover:bg-white/[0.03]"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-500 group-hover:text-neutral-300">
                       {stat.label}
                     </p>
-                    <p className="mt-3 font-display text-4xl font-extrabold text-white">
+                    <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-white">
                       {stat.value}
                     </p>
                   </button>
                 ))}
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-[#0b0b0e] p-6">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#dc142c]">
-                    Quick Actions
-                  </h3>
-                  <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="grid gap-5 lg:grid-cols-12">
+                <div className="studio-panel rounded-2xl p-6 lg:col-span-7">
+                  <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-300">
+                      Quick Actions
+                    </h3>
+                    <span className="font-mono text-[10px] text-neutral-500">pratikdash.dev</span>
+                  </div>
+                  <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={() => setActiveTab('hero')}
-                      className="rounded-lg bg-[#dc142c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#b91024]"
+                      className="rounded-xl border border-white/10 bg-black/40 p-3.5 text-left transition hover:border-[#dc142c]/60 hover:bg-white/[0.03]"
                     >
-                      Edit Hero &amp; Navbar
+                      <p className="text-sm font-semibold text-white">Edit Hero &amp; Navbar</p>
+                      <p className="mt-0.5 text-xs text-neutral-500">Headlines, portrait, nav links</p>
                     </button>
                     <button
                       type="button"
@@ -541,9 +716,10 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                         setActiveTab('projects');
                         setEditingProject({ ...emptyProject });
                       }}
-                      className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-white hover:border-[#dc142c]"
+                      className="rounded-xl border border-white/10 bg-black/40 p-3.5 text-left transition hover:border-[#dc142c]/60 hover:bg-white/[0.03]"
                     >
-                      + New Project
+                      <p className="text-sm font-semibold text-white">+ Add Project</p>
+                      <p className="mt-0.5 text-xs text-neutral-500">Publish new work to portfolio</p>
                     </button>
                     <button
                       type="button"
@@ -551,42 +727,72 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                         setActiveTab('certifications');
                         setEditingCert({ ...emptyCert });
                       }}
-                      className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-white hover:border-[#dc142c]"
+                      className="rounded-xl border border-white/10 bg-black/40 p-3.5 text-left transition hover:border-[#dc142c]/60 hover:bg-white/[0.03]"
                     >
-                      + New Certificate
+                      <p className="text-sm font-semibold text-white">+ Add Certificate</p>
+                      <p className="mt-0.5 text-xs text-neutral-500">Upload &amp; feature credential</p>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('messages')}
+                      className="rounded-xl border border-white/10 bg-black/40 p-3.5 text-left transition hover:border-[#dc142c]/60 hover:bg-white/[0.03]"
+                    >
+                      <p className="text-sm font-semibold text-white">Open Inbox &amp; Email</p>
+                      <p className="mt-0.5 text-xs text-neutral-500">Read inquiries &amp; reply via Brevo</p>
                     </button>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#0b0b0e] p-6">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#dc142c]">
-                    Service Providers
-                  </h3>
-                  <ul className="mt-4 space-y-2 text-sm text-neutral-300">
-                    <li className="flex justify-between">
-                      <span className="text-neutral-500">MongoDB</span>
-                      <span className={dbConnected ? 'text-emerald-400' : 'text-amber-300'}>
-                        {dbConnected ? 'Connected' : 'Disconnected'}
-                      </span>
-                    </li>
-                    <li className="flex justify-between">
-                      <span className="text-neutral-500">Brevo Email</span>
-                      <span className={overview.services?.brevo === 'configured' ? 'text-emerald-400' : 'text-amber-300'}>
-                        {overview.services?.brevo === 'configured' ? 'Connected' : 'Not Configured'}
-                      </span>
-                    </li>
-                    <li className="flex justify-between">
-                      <span className="text-neutral-500">Cloudinary Storage</span>
-                      <span className={overview.services?.cloudinary === 'configured' ? 'text-emerald-400' : 'text-amber-300'}>
-                        {overview.services?.cloudinary === 'configured' ? 'Connected' : 'Local Fallback'}
-                      </span>
-                    </li>
-                    <li className="flex justify-between">
-                      <span className="text-neutral-500">Razorpay</span>
-                      <span className={overview.services?.razorpay === 'configured' ? 'text-emerald-400' : 'text-amber-300'}>
-                        {overview.services?.razorpay === 'configured' ? 'Connected' : 'Not Configured'}
-                      </span>
-                    </li>
+                <div className="studio-panel rounded-2xl p-6 lg:col-span-5">
+                  <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-300">
+                      Service Providers
+                    </h3>
+                    <span className="font-mono text-[10px] text-neutral-500">Live Status</span>
+                  </div>
+                  <ul className="mt-4 divide-y divide-white/[0.06] text-sm">
+                    {[
+                      {
+                        name: 'MongoDB Atlas',
+                        ok: dbConnected,
+                        okLabel: 'Connected',
+                        offLabel: 'Disconnected',
+                      },
+                      {
+                        name: 'Brevo Email',
+                        ok: overview.services?.brevo === 'configured',
+                        okLabel: 'Ready',
+                        offLabel: 'Not Configured',
+                      },
+                      {
+                        name: 'Cloudinary CDN',
+                        ok: overview.services?.cloudinary === 'configured',
+                        okLabel: 'Connected',
+                        offLabel: 'Not Configured',
+                      },
+                      {
+                        name: 'Razorpay Checkout',
+                        ok: overview.services?.razorpay === 'configured',
+                        okLabel: 'Connected',
+                        offLabel: 'Not Configured',
+                      },
+                    ].map((svc) => (
+                      <li key={svc.name} className="flex items-center justify-between py-2.5">
+                        <span className="text-neutral-300">{svc.name}</span>
+                        <span
+                          className={`inline-flex items-center gap-1.5 font-mono text-xs ${
+                            svc.ok ? 'text-emerald-400' : 'text-amber-300'
+                          }`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              svc.ok ? 'bg-emerald-400' : 'bg-amber-400'
+                            }`}
+                          />
+                          {svc.ok ? svc.okLabel : svc.offLabel}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -1726,7 +1932,8 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
               </div>
             </div>
           )}
-        </main>
+          </main>
+        </div>
       </div>
 
       {/* Project Edit Modal */}
