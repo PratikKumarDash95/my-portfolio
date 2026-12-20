@@ -23,6 +23,7 @@ import {
   X,
   RefreshCw,
   Coffee,
+  Send,
 } from 'lucide-react';
 import {
   adminApi,
@@ -88,6 +89,7 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
 
   const [editingProject, setEditingProject] = useState(null);
   const [editingCert, setEditingCert] = useState(null);
+  const [emailComposer, setEmailComposer] = useState(null);
   const [presetsText, setPresetsText] = useState('1, 3, 5');
   const mediaUploadRef = useRef(null);
 
@@ -273,6 +275,20 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
       }));
     } catch (err) {
       notify('error', err.message);
+    }
+  };
+
+  const handleSendAdminEmail = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await adminApi.sendEmail(emailComposer);
+      notify('success', res.message || 'Email sent.');
+      setEmailComposer(null);
+    } catch (err) {
+      notify('error', err.message || 'Failed to send email.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -1423,9 +1439,20 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
           {/* INBOX MESSAGES */}
           {activeTab === 'messages' && (
             <div className="space-y-6">
-              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight">
-                Inbox Messages ({messages.length})
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight">
+                  Inbox Messages ({messages.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEmailComposer({ toEmail: '', toName: '', subject: '', message: '' })
+                  }
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#dc142c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#b91024]"
+                >
+                  <Send className="h-4 w-4" /> Compose Email
+                </button>
+              </div>
               {messages.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/15 bg-[#0b0b0e] p-12 text-center text-sm text-neutral-400">
                   {dbConnected ? 'No inquiries received yet.' : 'Connect MongoDB to view submitted contact inquiries.'}
@@ -1445,13 +1472,29 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                             {new Date(m.createdAt).toLocaleString()}
                           </p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteMessage(m._id)}
-                          className="rounded-lg border border-white/10 p-2 text-neutral-400 hover:border-[#dc142c] hover:text-[#ff6b7f]"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setEmailComposer({
+                                toEmail: m.email,
+                                toName: m.name,
+                                subject: `Re: ${m.subject || 'Project Inquiry'}`,
+                                message: `Hi ${m.name},\n\nThanks for reaching out!\n\n`,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-[#dc142c] hover:bg-[#dc142c]/20"
+                          >
+                            <Send className="h-3.5 w-3.5" /> Reply
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteMessage(m._id)}
+                            className="rounded-lg border border-white/10 p-2 text-neutral-400 hover:border-[#dc142c] hover:text-[#ff6b7f]"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
                       </div>
                       <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-neutral-300">
                         {m.message}
@@ -1894,6 +1937,95 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
               >
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>Save Certificate</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Admin Compose / Reply Email Modal */}
+      {emailComposer && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <form
+            onSubmit={handleSendAdminEmail}
+            className="w-full max-w-xl rounded-2xl border border-white/15 bg-[#0b0b0e] p-6"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold">Send Email via Brevo</h3>
+              <button
+                type="button"
+                onClick={() => setEmailComposer(null)}
+                className="rounded-lg p-1.5 text-neutral-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="To Email">
+                  <input
+                    required
+                    type="email"
+                    className={inputCls}
+                    placeholder="recipient@example.com"
+                    value={emailComposer.toEmail}
+                    onChange={(e) =>
+                      setEmailComposer({ ...emailComposer, toEmail: e.target.value })
+                    }
+                  />
+                </Field>
+                <Field label="Recipient Name">
+                  <input
+                    className={inputCls}
+                    placeholder="Optional"
+                    value={emailComposer.toName}
+                    onChange={(e) =>
+                      setEmailComposer({ ...emailComposer, toName: e.target.value })
+                    }
+                  />
+                </Field>
+              </div>
+              <Field label="Subject">
+                <input
+                  required
+                  className={inputCls}
+                  placeholder="Subject line"
+                  value={emailComposer.subject}
+                  onChange={(e) =>
+                    setEmailComposer({ ...emailComposer, subject: e.target.value })
+                  }
+                />
+              </Field>
+              <Field label="Message">
+                <textarea
+                  required
+                  rows={6}
+                  className={inputCls}
+                  placeholder="Write your reply..."
+                  value={emailComposer.message}
+                  onChange={(e) =>
+                    setEmailComposer({ ...emailComposer, message: e.target.value })
+                  }
+                />
+              </Field>
+            </div>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setEmailComposer(null)}
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-neutral-300"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#dc142c] px-5 py-2 text-sm font-semibold text-white hover:bg-[#b91024] disabled:opacity-60"
+              >
+                {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                <span>Send Email</span>
               </button>
             </div>
           </form>

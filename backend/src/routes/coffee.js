@@ -170,6 +170,7 @@ router.post('/verify', async (req, res) => {
         amount: supportDoc.amount,
         coffees: supportDoc.coffees,
         paymentId,
+        orderId,
         note: supportDoc.note,
       }).catch((err) => console.error('[Brevo] Coffee receipt error:', err.message));
     }

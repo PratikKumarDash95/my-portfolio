@@ -131,6 +131,8 @@ export const adminApi = {
   listMessages: () => apiRequest('/api/admin/messages', {}, true),
   deleteMessage: (id) =>
     apiRequest(`/api/admin/messages/${id}`, { method: 'DELETE' }, true),
+  sendEmail: (payload) =>
+    apiRequest('/api/admin/send-email', { method: 'POST', body: JSON.stringify(payload) }, true),
 
   listSupports: () => apiRequest('/api/admin/supports', {}, true),
   deleteSupport: (id) =>

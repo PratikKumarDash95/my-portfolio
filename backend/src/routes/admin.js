@@ -7,7 +7,7 @@ import Support from '../models/Support.js';
 import { getDBStatus } from '../config/db.js';
 import { requireAdmin } from '../utils/auth.js';
 import { defaultSiteConfig } from '../data/seedData.js';
-import { isBrevoConfigured } from '../services/brevo.js';
+import { isBrevoConfigured, sendAdminEmail } from '../services/brevo.js';
 import {
   isCloudinaryConfigured,
   uploadImageToCloudinary,
@@ -241,6 +241,36 @@ router.delete('/messages/:id', async (req, res) => {
     return res.json({ message: 'Message deleted.' });
   } catch (err) {
     return res.status(400).json({ error: err.message || 'Failed to delete message.' });
+  }
+});
+
+// Admin-only email dispatch via Brevo
+router.post('/send-email', async (req, res) => {
+  try {
+    const toEmail = String(req.body?.toEmail || '').trim().toLowerCase();
+    const toName = String(req.body?.toName || '').trim();
+    const subject = String(req.body?.subject || '').trim();
+    const message = String(req.body?.message || '').trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) {
+      return res.status(400).json({ error: 'Please enter a valid recipient email.' });
+    }
+    if (!subject) {
+      return res.status(400).json({ error: 'Subject is required.' });
+    }
+    if (message.length < 2) {
+      return res.status(400).json({ error: 'Message cannot be empty.' });
+    }
+
+    const result = await sendAdminEmail({ toEmail, toName, subject, message });
+    return res.json({
+      sent: true,
+      messageId: result.messageId,
+      message: `Email sent to ${toEmail}.`,
+    });
+  } catch (err) {
+    console.error('[Admin] send-email error:', err);
+    return res.status(500).json({ error: err.message || 'Failed to send email.' });
   }
 });
 
