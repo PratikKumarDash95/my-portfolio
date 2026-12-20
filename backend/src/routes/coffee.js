@@ -1,7 +1,9 @@
 import express from 'express';
 import crypto from 'crypto';
 import Support from '../models/Support.js';
+import SiteConfig from '../models/SiteConfig.js';
 import { getDBStatus } from '../config/db.js';
+import { defaultSiteConfig } from '../data/seedData.js';
 import { sendCoffeeReceipt } from '../services/brevo.js';
 
 const router = express.Router();
@@ -36,17 +38,37 @@ router.post('/create-order', async (req, res) => {
       });
     }
 
-    const rawAmount = Number(req.body?.amount);
-    const coffees = Math.max(1, Math.min(100, Math.round(Number(req.body?.coffees) || 1)));
+    // Authoritative pricing from backend SiteConfig (never trust client-computed totals)
+    const siteCfg = getDBStatus()
+      ? (await SiteConfig.findOne({ key: 'main' }).lean()) || defaultSiteConfig
+      : defaultSiteConfig;
+    const coffeeCfg = siteCfg?.coffee || defaultSiteConfig.coffee;
+    if (coffeeCfg.enabled === false) {
+      return res.status(403).json({ error: 'Buy Me a Coffee is currently disabled.' });
+    }
+
+    const serverUnitPrice = Math.max(10, Number(coffeeCfg.unitPrice) || 101);
+    const isCustom = Boolean(req.body?.isCustom);
+    let coffees = Math.max(1, Math.min(100, Math.round(Number(req.body?.coffees) || 1)));
+    let amountInr;
+
+    if (isCustom) {
+      const rawCustom = Number(req.body?.customAmount ?? req.body?.amount);
+      if (!Number.isFinite(rawCustom) || rawCustom < 10 || rawCustom > 50000) {
+        return res.status(400).json({ error: 'Custom amount must be between ₹10 and ₹50,000.' });
+      }
+      amountInr = Math.round(rawCustom);
+      coffees = Math.max(1, Math.floor(amountInr / serverUnitPrice));
+    } else {
+      amountInr = coffees * serverUnitPrice;
+      if (amountInr < 10 || amountInr > 50000) {
+        return res.status(400).json({ error: 'Order amount must be between ₹10 and ₹50,000.' });
+      }
+    }
+
     const name = String(req.body?.name || '').trim().slice(0, 100) || 'Anonymous Supporter';
     const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 160);
     const note = String(req.body?.note || '').trim().slice(0, 500);
-
-    if (!Number.isFinite(rawAmount) || rawAmount < 10 || rawAmount > 50000) {
-      return res.status(400).json({ error: 'Amount must be between ₹10 and ₹50,000.' });
-    }
-
-    const amountInr = Math.round(rawAmount);
     const amountPaise = amountInr * 100;
     const receipt = `coffee_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
     const authHeader = `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;

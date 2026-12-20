@@ -99,7 +99,7 @@ const siteConfigSchema = new mongoose.Schema(
       buttonLabel: { type: String, default: 'Buy Me a Coffee' },
       title: { type: String, default: 'Fuel the Next Build' },
       subtitle: { type: String, default: 'If my work helped or inspired you, buy me a coffee via Razorpay.' },
-      unitPrice: { type: Number, default: 99, min: 10 },
+      unitPrice: { type: Number, default: 101, min: 10 },
       presets: { type: [Number], default: [1, 3, 5] },
     },
   },

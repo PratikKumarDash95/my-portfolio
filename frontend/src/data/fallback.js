@@ -103,7 +103,7 @@ export const fallbackSiteConfig = {
     buttonLabel: 'Buy Me a Coffee',
     title: 'Fuel the Next Build',
     subtitle: 'If my work helped or inspired you, buy me a coffee via Razorpay.',
-    unitPrice: 99,
+    unitPrice: 101,
     presets: [1, 3, 5],
   },
 };

@@ -54,7 +54,7 @@ function PaymentTrustStrip() {
 }
 
 export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik Kumar Dash' }) {
-  const unitPrice = Number(config?.unitPrice) >= 10 ? Number(config.unitPrice) : 99;
+  const unitPrice = Number(config?.unitPrice) >= 10 ? Number(config.unitPrice) : 101;
   const presets = Array.isArray(config?.presets) && config.presets.length ? config.presets : [1, 3, 5];
 
   const [coffees, setCoffees] = useState(presets[0] || 1);
@@ -86,8 +86,9 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
     try {
       const [order, loaded] = await Promise.all([
         createCoffeeOrder({
-          amount: totalAmount,
-          coffees: customAmount ? Math.max(1, Math.round(totalAmount / unitPrice)) : coffees,
+          coffees,
+          isCustom: Boolean(customAmount),
+          customAmount: customAmount ? Math.round(Number(customAmount) || 0) : undefined,
           name,
           email,
           note,

@@ -1484,8 +1484,8 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                 <Field label="Price per Coffee (₹ INR)">
                   <TextInput
                     type="number"
-                    value={config.coffee?.unitPrice ?? 99}
-                    onChange={(v) => updateSection('coffee', 'unitPrice', Number(v) || 99)}
+                    value={config.coffee?.unitPrice ?? 101}
+                    onChange={(v) => updateSection('coffee', 'unitPrice', Number(v) || 101)}
                   />
                 </Field>
                 <Field label="Modal Title">
