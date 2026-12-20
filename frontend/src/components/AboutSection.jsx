@@ -4,7 +4,9 @@ import { resolveAssetUrl } from '../api/client.js';
 
 export default function AboutSection({ data }) {
   const skillGroups = data?.skillGroups || [];
-  const universityLogo = resolveAssetUrl(data?.universityLogo || '/cutm.png');
+  const universityLogo = resolveAssetUrl(
+    data?.universityLogo || 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758955/pratik-portfolio/cutm.png'
+  );
 
   return (
     <section

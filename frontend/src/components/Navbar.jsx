@@ -6,7 +6,7 @@ import { handleNavClick, toCleanPath } from '../utils/nav.js';
 export function CodeMark({ className = 'h-8 w-auto' }) {
   return (
     <img
-      src="/logo.png"
+      src="https://res.cloudinary.com/u6cowbaz/image/upload/v1797758974/pratik-portfolio/logo.png"
       alt="PD Logo"
       className={`object-contain select-none ${className}`}
     />

@@ -10,9 +10,11 @@ frontend/dist/
 admin/dist/
 build/
 
-# Environment variables
+# Environment variables (never expose any .env anywhere)
 .env
-.env.local
+.env.*
+**/.env
+**/.env.*
 backend/.env
 frontend/.env
 admin/.env
@@ -26,3 +28,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
+admin/.vercel/
+frontend/.vercel/

@@ -105,7 +105,7 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
         currency: order.currency || 'INR',
         name: ownerName,
         description: `Support ${ownerName} (${coffees} Coffee${coffees > 1 ? 's' : ''})`,
-        image: `${window.location.origin}/logo.png`,
+        image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758974/pratik-portfolio/logo.png',
         order_id: order.orderId,
         prefill: {
           name: name || undefined,
@@ -195,7 +195,7 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
                       <div className="relative flex items-center gap-3.5 pr-8">
                         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#dc142c]/70 bg-gradient-to-b from-[#2b090f] to-[#09090b] shadow-lg">
                           <img
-                            src="/portrait.png"
+                            src="https://res.cloudinary.com/u6cowbaz/image/upload/v1797758977/pratik-portfolio/portrait.png"
                             alt={ownerName}
                             className="h-full w-full scale-110 object-cover object-top"
                           />
@@ -209,7 +209,7 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
                             {config?.title || 'Buy me a coffee'} · Support open builds
                           </p>
                               <div className="mt-1.5 flex items-center gap-2">
-                                <img src="/logo.png" alt="PD" className="h-3.5 w-auto opacity-90" />
+                                <img src="https://res.cloudinary.com/u6cowbaz/image/upload/v1797758974/pratik-portfolio/logo.png" alt="PD" className="h-3.5 w-auto opacity-90" />
                                 <span className="h-1 w-1 rounded-full bg-neutral-600" />
                                 <span className="text-[11px] font-medium text-neutral-400">pratikdash.dev</span>
                               </div>

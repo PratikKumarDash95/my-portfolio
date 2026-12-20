@@ -53,8 +53,8 @@ const siteConfigSchema = new mongoose.Schema(
       subtitle: { type: String, default: '' },
       ctaLabel: { type: String, default: 'Hire Me' },
       ctaHref: { type: String, default: '#contact' },
-      bgImage: { type: String, default: '/hero-bg.jpg' },
-      portraitImage: { type: String, default: '/portrait.png' },
+      bgImage: { type: String, default: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758960/pratik-portfolio/hero-bg.jpg' },
+      portraitImage: { type: String, default: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758977/pratik-portfolio/portrait.png' },
       showRedGlow: { type: Boolean, default: true },
     },
     work: {
@@ -70,7 +70,7 @@ const siteConfigSchema = new mongoose.Schema(
       bio2: { type: String, default: '' },
       university: { type: String, default: 'Centurion University (CUTM)' },
       location: { type: String, default: 'Bhubaneswar, Odisha, India' },
-      universityLogo: { type: String, default: '/cutm.png' },
+      universityLogo: { type: String, default: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758955/pratik-portfolio/cutm.png' },
       skillGroups: { type: [skillGroupSchema], default: [] },
     },
     projectsSection: {

@@ -55,7 +55,7 @@ export default function App() {
   }, []);
 
   const preloadUrls = [
-    '/logo.png',
+    'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758974/pratik-portfolio/logo.png',
     resolveAssetUrl(siteConfig.hero?.bgImage),
     resolveAssetUrl(siteConfig.hero?.portraitImage),
     resolveAssetUrl(siteConfig.about?.universityLogo),

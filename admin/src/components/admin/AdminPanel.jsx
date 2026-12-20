@@ -65,7 +65,7 @@ const emptyCert = {
   title: '',
   issuer: '',
   category: 'Certification',
-  image: '/cft1.png',
+  image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758952/pratik-portfolio/cft1.png',
   order: 0,
 };
 

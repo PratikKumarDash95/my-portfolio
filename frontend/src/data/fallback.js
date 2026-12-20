@@ -15,8 +15,8 @@ export const fallbackSiteConfig = {
     subtitle: '',
     ctaLabel: 'Hire Me',
     ctaHref: '#contact',
-    bgImage: '/hero-bg.jpg',
-    portraitImage: '/portrait.png',
+    bgImage: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758960/pratik-portfolio/hero-bg.jpg',
+    portraitImage: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758977/pratik-portfolio/portrait.png',
     showRedGlow: true,
   },
   work: {
@@ -62,7 +62,7 @@ export const fallbackSiteConfig = {
     bio2: 'From rapid hackathon prototypes to scalable web applications backed by MongoDB, Express, React, and Node.js, I care about software that feels sharp and ships reliably.',
     university: 'Centurion University (CUTM)',
     location: 'Bhubaneswar, Odisha, India',
-    universityLogo: '/cutm.png',
+    universityLogo: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758955/pratik-portfolio/cutm.png',
     skillGroups: [
       { label: 'MERN Core', items: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JavaScript'] },
       { label: 'Frontend & UI', items: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Responsive Design'] },
@@ -160,12 +160,12 @@ export const fallbackProjects = [
 ];
 
 export const fallbackCertifications = [
-  { title: 'Achievement Certificate 01', issuer: 'Competition & Workshop', image: '/cft1.png', category: 'Achievement', order: 1 },
-  { title: 'Achievement Certificate 02', issuer: 'Competition & Workshop', image: '/cft2.png', category: 'Achievement', order: 2 },
-  { title: 'AI-Thon', issuer: 'Hackathon', image: '/aithon.png', category: 'Hackathon', order: 3 },
-  { title: 'Tri-Thon', issuer: 'Hackathon', image: '/trithon.png', category: 'Hackathon', order: 4 },
-  { title: 'NxtWave', issuer: 'NxtWave CCBP', image: '/nxtwave.png', category: 'Training', order: 5 },
-  { title: 'Cybersecurity Program', issuer: 'RF Cyber', image: '/rfcyber.png', category: 'Certification', order: 6 },
-  { title: 'Data Science Program', issuer: 'RF Data', image: '/rfdata.png', category: 'Certification', order: 7 },
-  { title: 'Recognition Badge', issuer: 'Event Participation', image: '/d3.jpg', category: 'Recognition', order: 8 },
+  { title: 'Achievement Certificate 01', issuer: 'Competition & Workshop', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758952/pratik-portfolio/cft1.png', category: 'Achievement', order: 1 },
+  { title: 'Achievement Certificate 02', issuer: 'Competition & Workshop', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758953/pratik-portfolio/cft2.png', category: 'Achievement', order: 2 },
+  { title: 'AI-Thon', issuer: 'Hackathon', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758945/pratik-portfolio/aithon.png', category: 'Hackathon', order: 3 },
+  { title: 'Tri-Thon', issuer: 'Hackathon', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758982/pratik-portfolio/trithon.png', category: 'Hackathon', order: 4 },
+  { title: 'NxtWave', issuer: 'NxtWave CCBP', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758975/pratik-portfolio/nxtwave.png', category: 'Training', order: 5 },
+  { title: 'Cybersecurity Program', issuer: 'RF Cyber', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758979/pratik-portfolio/rfcyber.png', category: 'Certification', order: 6 },
+  { title: 'Data Science Program', issuer: 'RF Data', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758981/pratik-portfolio/rfdata.png', category: 'Certification', order: 7 },
+  { title: 'Recognition Badge', issuer: 'Event Participation', image: 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758955/pratik-portfolio/d3.jpg', category: 'Recognition', order: 8 },
 ];

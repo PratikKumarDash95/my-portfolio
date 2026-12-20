@@ -10,8 +10,12 @@ export default function Hero({ data, coffee, onOpenCoffee }) {
   const coffeeEnabled = coffee?.enabled !== false;
   const ctaLabel = data?.ctaLabel ?? 'Hire Me';
   const ctaHref = data?.ctaHref ?? '#contact';
-  const bgImage = resolveAssetUrl(data?.bgImage || '/hero-bg.jpg');
-  const portraitImage = resolveAssetUrl(data?.portraitImage || '/portrait.png');
+  const bgImage = resolveAssetUrl(
+    data?.bgImage || 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758960/pratik-portfolio/hero-bg.jpg'
+  );
+  const portraitImage = resolveAssetUrl(
+    data?.portraitImage || 'https://res.cloudinary.com/u6cowbaz/image/upload/v1797758977/pratik-portfolio/portrait.png'
+  );
   const showRedGlow = data?.showRedGlow !== false;
 
   return (

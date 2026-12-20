@@ -1,7 +1,4 @@
 import express from 'express';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import SiteConfig from '../models/SiteConfig.js';
 import Project from '../models/Project.js';
 import Certification from '../models/Certification.js';
@@ -18,19 +15,13 @@ import {
 } from '../services/cloudinary.js';
 import { getRazorpayKeys } from './coffee.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const PUBLIC_DIR = path.resolve(__dirname, '../../../public');
-const UPLOAD_DIR = path.join(PUBLIC_DIR, 'uploads');
-
-const ALLOWED_IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg']);
-const MIME_TO_EXT = {
-  'image/png': '.png',
-  'image/jpeg': '.jpg',
-  'image/jpg': '.jpg',
-  'image/webp': '.webp',
-  'image/gif': '.gif',
-};
+const ALLOWED_MIME = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/jpg',
+  'image/webp',
+  'image/gif',
+]);
 
 const router = express.Router();
 
@@ -59,7 +50,7 @@ router.get('/overview', async (_req, res) => {
     };
 
     const cloudAssets = await listCloudinaryAssets().catch(() => []);
-    const totalAssets = listPublicAssets().length + cloudAssets.length;
+    const totalAssets = cloudAssets.length;
 
     if (!getDBStatus()) {
       return res.json({
@@ -274,37 +265,10 @@ router.delete('/supports/:id', async (req, res) => {
   }
 });
 
-// Media library (public/ & public/uploads/)
-function listPublicAssets() {
-  const assets = [];
-  const walk = (dir, urlPrefix) => {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory()) {
-        walk(path.join(dir, entry.name), `${urlPrefix}${entry.name}/`);
-        continue;
-      }
-      const ext = path.extname(entry.name).toLowerCase();
-      if (!ALLOWED_IMAGE_EXT.has(ext)) continue;
-      const fullPath = path.join(dir, entry.name);
-      const stat = fs.statSync(fullPath);
-      assets.push({
-        name: entry.name,
-        url: `${urlPrefix}${entry.name}`,
-        size: stat.size,
-      });
-    }
-  };
-  walk(PUBLIC_DIR, '/');
-  return assets.sort((a, b) => a.url.localeCompare(b.url));
-}
-
+// Media library (Cloudinary)
 router.get('/assets', async (_req, res) => {
-  const [cloudAssets, localAssets] = await Promise.all([
-    listCloudinaryAssets().catch(() => []),
-    Promise.resolve(listPublicAssets()),
-  ]);
-  return res.json({ data: [...cloudAssets, ...localAssets] });
+  const cloudAssets = await listCloudinaryAssets().catch(() => []);
+  return res.json({ data: cloudAssets });
 });
 
 router.post('/upload', async (req, res) => {
@@ -315,8 +279,7 @@ router.post('/upload', async (req, res) => {
       return res.status(400).json({ error: 'Invalid image format. Send a valid image file.' });
     }
     const mime = match[1].toLowerCase();
-    const ext = MIME_TO_EXT[mime];
-    if (!ext) {
+    if (!ALLOWED_MIME.has(mime)) {
       return res.status(400).json({ error: 'Only PNG, JPG, WEBP, and GIF images are supported.' });
     }
     const buffer = Buffer.from(match[2], 'base64');
@@ -324,35 +287,20 @@ router.post('/upload', async (req, res) => {
       return res.status(413).json({ error: 'Image must be 5 MB or smaller.' });
     }
 
-    // Prefer Cloudinary permanent CDN storage when configured
-    if (isCloudinaryConfigured()) {
-      const asset = await uploadImageToCloudinary({ dataUrl, filename });
-      return res.status(201).json({
-        message: 'Uploaded to Cloudinary.',
-        asset,
+    if (!isCloudinaryConfigured()) {
+      return res.status(503).json({
+        error: 'Cloudinary is not configured. Add CLOUDINARY_* environment variables.',
       });
     }
 
-    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-    const base = path
-      .basename(filename, path.extname(filename))
-      .replace(/[^a-zA-Z0-9_-]/g, '-')
-      .slice(0, 48) || 'asset';
-    const finalName = `${base}-${Date.now()}${ext}`;
-    fs.writeFileSync(path.join(UPLOAD_DIR, finalName), buffer);
-
+    const asset = await uploadImageToCloudinary({ dataUrl, filename });
     return res.status(201).json({
-      message: 'Image uploaded locally (configure Cloudinary for permanent cloud storage).',
-      asset: {
-        name: finalName,
-        url: `/uploads/${finalName}`,
-        size: buffer.length,
-        storage: 'local',
-      },
+      message: 'Uploaded to Cloudinary.',
+      asset,
     });
   } catch (err) {
     console.error('[Admin] upload error:', err);
-    return res.status(500).json({ error: err.message || 'Failed to save uploaded image.' });
+    return res.status(500).json({ error: err.message || 'Failed to upload image.' });
   }
 });
 
