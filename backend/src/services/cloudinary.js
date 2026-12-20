@@ -93,3 +93,42 @@ export async function listCloudinaryAssets() {
     storage: 'cloudinary',
   }));
 }
+
+export async function deleteCloudinaryAsset(publicId) {
+  if (!isCloudinaryConfigured()) {
+    throw new Error('Cloudinary is not configured.');
+  }
+  const cleanId = String(publicId || '').trim();
+  if (!cleanId) {
+    throw new Error('publicId is required.');
+  }
+
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const signature = signParams(
+    { invalidate: 'true', public_id: cleanId, timestamp },
+    apiSecret
+  );
+
+  const form = new URLSearchParams();
+  form.set('public_id', cleanId);
+  form.set('timestamp', String(timestamp));
+  form.set('api_key', apiKey);
+  form.set('invalidate', 'true');
+  form.set('signature', signature);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/destroy`, {
+    method: 'POST',
+    body: form,
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || (data.result !== 'ok' && data.result !== 'not found')) {
+    throw new Error(data?.error?.message || 'Failed to delete image from Cloudinary.');
+  }
+
+  return { deleted: true, publicId: cleanId, result: data.result };
+}

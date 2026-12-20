@@ -143,4 +143,10 @@ export const adminApi = {
       { method: 'POST', body: JSON.stringify({ filename, dataUrl }) },
       true
     ),
+  deleteAsset: (publicId) =>
+    apiRequest(
+      '/api/admin/assets',
+      { method: 'DELETE', body: JSON.stringify({ publicId }) },
+      true
+    ),
 };

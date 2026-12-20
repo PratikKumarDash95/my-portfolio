@@ -12,6 +12,7 @@ import {
   isCloudinaryConfigured,
   uploadImageToCloudinary,
   listCloudinaryAssets,
+  deleteCloudinaryAsset,
 } from '../services/cloudinary.js';
 import { getRazorpayKeys } from './coffee.js';
 
@@ -301,6 +302,20 @@ router.post('/upload', async (req, res) => {
   } catch (err) {
     console.error('[Admin] upload error:', err);
     return res.status(500).json({ error: err.message || 'Failed to upload image.' });
+  }
+});
+
+router.delete('/assets', async (req, res) => {
+  try {
+    const publicId = req.body?.publicId || req.query?.publicId;
+    if (!publicId) {
+      return res.status(400).json({ error: 'publicId is required.' });
+    }
+    const result = await deleteCloudinaryAsset(publicId);
+    return res.json({ message: 'Deleted from Cloudinary.', ...result });
+  } catch (err) {
+    console.error('[Admin] asset delete error:', err);
+    return res.status(500).json({ error: err.message || 'Failed to delete image.' });
   }
 });
 

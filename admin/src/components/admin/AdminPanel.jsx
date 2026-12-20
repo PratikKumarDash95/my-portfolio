@@ -302,6 +302,25 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
     reader.readAsDataURL(file);
   };
 
+  const handleDeleteAsset = async (asset) => {
+    if (!asset.publicId) {
+      notify('error', 'Missing Cloudinary publicId for this asset.');
+      return;
+    }
+    if (!window.confirm(`Delete "${asset.name}" permanently from Cloudinary?`)) return;
+    try {
+      await adminApi.deleteAsset(asset.publicId);
+      setAssets((prev) => prev.filter((a) => a.publicId !== asset.publicId));
+      setOverview((prev) => ({
+        ...prev,
+        counts: { ...prev.counts, assets: Math.max(0, (prev.counts?.assets || 1) - 1) },
+      }));
+      notify('success', `Deleted ${asset.name} from Cloudinary.`);
+    } catch (err) {
+      notify('error', err.message || 'Failed to delete from Cloudinary.');
+    }
+  };
+
   const updateSection = (section, key, value) => {
     setConfig((prev) => ({
       ...prev,
@@ -1626,17 +1645,32 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                       />
                     </div>
                     <div className="border-t border-white/10 px-3 py-2.5">
-                      <p className="truncate text-xs font-medium text-white">{asset.url}</p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          navigator.clipboard?.writeText(asset.url);
-                          notify('success', `Copied ${asset.url}`);
-                        }}
-                        className="mt-1 text-[11px] font-semibold text-[#dc142c] hover:underline"
-                      >
-                        Copy path
-                      </button>
+                      <p className="truncate text-xs font-medium text-white" title={asset.url}>
+                        {asset.name}
+                      </p>
+                      <div className="mt-2 flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(asset.url);
+                            notify('success', `Copied ${asset.name} URL`);
+                          }}
+                          className="text-[11px] font-semibold text-[#dc142c] hover:underline"
+                        >
+                          Copy URL
+                        </button>
+                        {asset.publicId && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteAsset(asset)}
+                            title="Delete from Cloudinary"
+                            className="inline-flex items-center gap-1 rounded border border-white/10 px-2 py-0.5 text-[11px] font-medium text-neutral-400 transition hover:border-[#dc142c] hover:text-[#ff6b7f]"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            <span>Delete</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ))}
