@@ -88,6 +88,7 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
 
   const [editingProject, setEditingProject] = useState(null);
   const [editingCert, setEditingCert] = useState(null);
+  const [presetsText, setPresetsText] = useState('1, 3, 5');
   const mediaUploadRef = useRef(null);
 
   const notify = useCallback((type, text) => {
@@ -105,7 +106,9 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
         adminApi.listAssets(),
       ]);
       setOverview(ov);
-      setConfig({ ...fallbackSiteConfig, ...(site.data || {}) });
+      const nextCfg = { ...fallbackSiteConfig, ...(site.data || {}) };
+      setConfig(nextCfg);
+      setPresetsText((nextCfg.coffee?.presets || [1, 3, 5]).join(', '));
       setAssets(assetRes.data || []);
 
       if (ov.database === 'connected') {
@@ -1515,17 +1518,20 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                 </Field>
                 <Field label="Preset Quantities" hint="comma-separated">
                   <TextInput
-                    value={(config.coffee?.presets || [1, 3, 5]).join(', ')}
-                    onChange={(v) =>
-                      updateSection(
-                        'coffee',
-                        'presets',
-                        v
-                          .split(',')
-                          .map((n) => Math.max(1, Math.round(Number(n.trim()))))
-                          .filter((n) => Number.isFinite(n))
-                      )
-                    }
+                    value={presetsText}
+                    onChange={(v) => {
+                      setPresetsText(v);
+                      const parsed = v
+                        .split(',')
+                        .map((s) => s.trim())
+                        .filter((s) => s !== '')
+                        .map((s) => Math.round(Number(s)))
+                        .filter((n) => Number.isFinite(n) && n >= 1);
+                      if (parsed.length > 0) {
+                        updateSection('coffee', 'presets', parsed);
+                      }
+                    }}
+                    placeholder="e.g. 1, 3, 5"
                   />
                 </Field>
                 <div className="md:col-span-2">
