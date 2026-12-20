@@ -167,15 +167,16 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/82 p-3 backdrop-blur-md sm:p-4"
+          className="fixed inset-0 z-[80] bg-black/45 backdrop-blur-[2px]"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          <motion.aside
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/12 bg-[#0c0c0f] shadow-[0_32px_90px_rgba(0,0,0,0.8)]"
+            aria-label="Buy Me a Coffee"
+            className="fixed inset-y-0 right-0 flex w-full max-w-[410px] flex-col overflow-y-auto border-l border-white/12 bg-[#0b0b0e]/96 shadow-[-24px_0_80px_rgba(0,0,0,0.85)] backdrop-blur-xl"
           >
             {/* Creator Trust Header */}
             <div className="relative overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#2a070d] via-[#14080b] to-[#0c0c0f] px-5 pb-4 pt-5 sm:px-6">
@@ -219,7 +220,7 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
                       </div>
 
                         {/* Modal Body */}
-                        <div className="p-5 sm:p-6">
+                        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                           {state.type === 'success' ? (
                             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
                               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
@@ -252,7 +253,12 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
                                   <span className="text-[11px] text-neutral-500">₹{unitPrice} / coffee</span>
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-2.5">
+                                <div
+                      className="grid gap-2.5"
+                      style={{
+                        gridTemplateColumns: `repeat(${Math.min(Math.max(presets.length, 1), 4)}, minmax(0, 1fr))`,
+                      }}
+                    >
                                   {presets.map((qty, idx) => {
                                     const active = !customAmount && coffees === qty;
                                     const isPopular = idx === 1;
@@ -358,7 +364,7 @@ export default function CoffeeModal({ open, onClose, config, ownerName = 'Pratik
                             </form>
                           )}
                         </div>
-                      </motion.div>
+                      </motion.aside>
                     </motion.div>
                   )}
                 </AnimatePresence>
