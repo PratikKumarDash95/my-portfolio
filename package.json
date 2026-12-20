@@ -13,7 +13,8 @@
     "build:frontend": "npm --prefix frontend run build",
     "build:admin": "npm --prefix admin run build",
     "start": "npm --prefix backend run start",
-    "seed": "npm --prefix backend run seed"
+    "seed": "npm --prefix backend run seed",
+    "migrate:cloudinary": "npm --prefix backend run migrate:cloudinary"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

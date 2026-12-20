@@ -1,6 +1,7 @@
 import express from 'express';
 import Message from '../models/Message.js';
 import { getDBStatus } from '../config/db.js';
+import { isBrevoConfigured, sendContactNotification } from '../services/brevo.js';
 
 const router = express.Router();
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,29 +24,48 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Please include a short message (at least 10 characters).' });
     }
 
-    if (!getDBStatus()) {
-      console.log('[Contact] Received (MongoDB offline):', {
+    let docId = null;
+    const dbConnected = getDBStatus();
+    if (dbConnected) {
+      const doc = await Message.create({
         name: cleanName,
         email: cleanEmail,
         subject: cleanSubject,
+        message: cleanMessage,
       });
+      docId = doc._id;
+    }
+
+    let emailSent = false;
+    if (isBrevoConfigured()) {
+      try {
+        const emailRes = await sendContactNotification({
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
+        });
+        emailSent = Boolean(emailRes.sent);
+      } catch (mailErr) {
+        console.error('[Brevo] Contact notification failed:', mailErr.message);
+      }
+    }
+
+    if (!dbConnected && !emailSent) {
       return res.status(202).json({
         stored: false,
-        message: 'Message received! Configure MONGODB_URI in server/.env to persist inquiries.',
+        emailSent: false,
+        message: 'Message received! Configure MONGODB_URI or BREVO_API_KEY in backend/.env to persist & email inquiries.',
       });
     }
 
-    const doc = await Message.create({
-      name: cleanName,
-      email: cleanEmail,
-      subject: cleanSubject,
-      message: cleanMessage,
-    });
-
     return res.status(201).json({
-      stored: true,
-      id: doc._id,
-      message: 'Thanks for reaching out! Your message has been saved.',
+      stored: dbConnected,
+      emailSent,
+      id: docId,
+      message: emailSent
+        ? 'Thanks for reaching out! Your message was sent via email and saved.'
+        : 'Thanks for reaching out! Your message has been saved.',
     });
   } catch (err) {
     console.error('[Contact] POST error:', err);

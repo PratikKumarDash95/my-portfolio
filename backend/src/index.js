@@ -8,9 +8,11 @@ import siteRouter from './routes/site.js';
 import projectsRouter from './routes/projects.js';
 import certificationsRouter from './routes/certifications.js';
 import contactRouter from './routes/contact.js';
-import coffeeRouter from './routes/coffee.js';
+import coffeeRouter, { getRazorpayKeys } from './routes/coffee.js';
 import authRouter, { ensureAdminFromEnv } from './routes/auth.js';
 import adminRouter from './routes/admin.js';
+import { isBrevoConfigured } from './services/brevo.js';
+import { isCloudinaryConfigured } from './services/cloudinary.js';
 
 dotenv.config();
 
@@ -35,10 +37,18 @@ app.use(
 app.use(express.json({ limit: '8mb' }));
 
 app.get('/api/health', (_req, res) => {
+  const { configured: razorpayConfigured } = getRazorpayKeys();
+  const dbState = getDBStatus() ? 'connected' : 'disconnected';
   res.json({
     status: 'ok',
     service: 'pratik-portfolio-api',
-    database: getDBStatus() ? 'connected' : 'disconnected',
+    database: dbState,
+    services: {
+      mongodb: dbState,
+      brevo: isBrevoConfigured() ? 'configured' : 'not_configured',
+      cloudinary: isCloudinaryConfigured() ? 'configured' : 'not_configured',
+      razorpay: razorpayConfigured ? 'configured' : 'not_configured',
+    },
     timestamp: new Date().toISOString(),
   });
 });

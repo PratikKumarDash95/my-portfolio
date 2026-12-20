@@ -2,10 +2,11 @@ import express from 'express';
 import crypto from 'crypto';
 import Support from '../models/Support.js';
 import { getDBStatus } from '../config/db.js';
+import { sendCoffeeReceipt } from '../services/brevo.js';
 
 const router = express.Router();
 
-function getRazorpayKeys() {
+export function getRazorpayKeys() {
   const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
   const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
   const configured =
@@ -131,11 +132,24 @@ router.post('/verify', async (req, res) => {
       return res.status(400).json({ verified: false, error: 'Payment signature verification failed.' });
     }
 
+    let supportDoc = null;
     if (getDBStatus()) {
-      await Support.findOneAndUpdate(
+      supportDoc = await Support.findOneAndUpdate(
         { razorpayOrderId: orderId },
-        { $set: { razorpayPaymentId: paymentId, status: 'paid' } }
-      );
+        { $set: { razorpayPaymentId: paymentId, status: 'paid' } },
+        { new: true }
+      ).lean();
+    }
+
+    if (supportDoc?.email) {
+      sendCoffeeReceipt({
+        name: supportDoc.name,
+        email: supportDoc.email,
+        amount: supportDoc.amount,
+        coffees: supportDoc.coffees,
+        paymentId,
+        note: supportDoc.note,
+      }).catch((err) => console.error('[Brevo] Coffee receipt error:', err.message));
     }
 
     return res.json({

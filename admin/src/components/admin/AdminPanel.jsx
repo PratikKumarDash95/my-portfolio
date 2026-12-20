@@ -522,23 +522,31 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
 
                 <div className="rounded-2xl border border-white/10 bg-[#0b0b0e] p-6">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#dc142c]">
-                    System Status
+                    Service Providers
                   </h3>
                   <ul className="mt-4 space-y-2 text-sm text-neutral-300">
                     <li className="flex justify-between">
-                      <span className="text-neutral-500">Auth Role</span>
-                      <span className="font-semibold text-emerald-400">Admin (JWT Verified)</span>
-                    </li>
-                    <li className="flex justify-between">
-                      <span className="text-neutral-500">Database</span>
+                      <span className="text-neutral-500">MongoDB</span>
                       <span className={dbConnected ? 'text-emerald-400' : 'text-amber-300'}>
                         {dbConnected ? 'Connected' : 'Disconnected'}
                       </span>
                     </li>
                     <li className="flex justify-between">
-                      <span className="text-neutral-500">Live Hero Title</span>
-                      <span className="font-semibold">
-                        {config.hero?.headlineLine1} {config.hero?.headlineLine2}
+                      <span className="text-neutral-500">Brevo Email</span>
+                      <span className={overview.services?.brevo === 'configured' ? 'text-emerald-400' : 'text-amber-300'}>
+                        {overview.services?.brevo === 'configured' ? 'Connected' : 'Not Configured'}
+                      </span>
+                    </li>
+                    <li className="flex justify-between">
+                      <span className="text-neutral-500">Cloudinary Storage</span>
+                      <span className={overview.services?.cloudinary === 'configured' ? 'text-emerald-400' : 'text-amber-300'}>
+                        {overview.services?.cloudinary === 'configured' ? 'Connected' : 'Local Fallback'}
+                      </span>
+                    </li>
+                    <li className="flex justify-between">
+                      <span className="text-neutral-500">Razorpay</span>
+                      <span className={overview.services?.razorpay === 'configured' ? 'text-emerald-400' : 'text-amber-300'}>
+                        {overview.services?.razorpay === 'configured' ? 'Connected' : 'Not Configured'}
                       </span>
                     </li>
                   </ul>
@@ -1582,8 +1590,9 @@ export default function AdminPanel({ onNavigateHome, onSiteUpdated }) {
                     Media Library ({assets.length})
                   </h2>
                   <p className="mt-1 text-sm text-neutral-400">
-                    Images in <code className="text-neutral-200">public/</code> and{' '}
-                    <code className="text-neutral-200">public/uploads/</code>.
+                    {overview.services?.cloudinary === 'configured'
+                      ? 'Connected to Cloudinary CDN — new uploads are stored permanently in the cloud.'
+                      : 'Showing public/ assets. Add Cloudinary env vars on your backend for permanent cloud uploads.'}
                   </p>
                 </div>
                 <button

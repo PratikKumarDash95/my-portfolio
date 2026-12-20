@@ -10,6 +10,13 @@ import Support from '../models/Support.js';
 import { getDBStatus } from '../config/db.js';
 import { requireAdmin } from '../utils/auth.js';
 import { defaultSiteConfig } from '../data/seedData.js';
+import { isBrevoConfigured } from '../services/brevo.js';
+import {
+  isCloudinaryConfigured,
+  uploadImageToCloudinary,
+  listCloudinaryAssets,
+} from '../services/cloudinary.js';
+import { getRazorpayKeys } from './coffee.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,10 +50,22 @@ function ensureDB(res) {
 // Dashboard summary
 router.get('/overview', async (_req, res) => {
   try {
+    const { configured: razorpayConfigured } = getRazorpayKeys();
+    const services = {
+      mongodb: getDBStatus() ? 'connected' : 'disconnected',
+      brevo: isBrevoConfigured() ? 'configured' : 'not_configured',
+      cloudinary: isCloudinaryConfigured() ? 'configured' : 'not_configured',
+      razorpay: razorpayConfigured ? 'configured' : 'not_configured',
+    };
+
+    const cloudAssets = await listCloudinaryAssets().catch(() => []);
+    const totalAssets = listPublicAssets().length + cloudAssets.length;
+
     if (!getDBStatus()) {
       return res.json({
         database: 'disconnected',
-        counts: { projects: 0, certifications: 0, messages: 0, supports: 0, totalRaised: 0, assets: listPublicAssets().length },
+        services,
+        counts: { projects: 0, certifications: 0, messages: 0, supports: 0, totalRaised: 0, assets: totalAssets },
       });
     }
     const [projects, certifications, messages, paidSupports] = await Promise.all([
@@ -58,13 +77,14 @@ router.get('/overview', async (_req, res) => {
     const totalRaised = paidSupports.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
     return res.json({
       database: 'connected',
+      services,
       counts: {
         projects,
         certifications,
         messages,
         supports: paidSupports.length,
         totalRaised,
-        assets: listPublicAssets().length,
+        assets: totalAssets,
       },
     });
   } catch (err) {
@@ -279,11 +299,15 @@ function listPublicAssets() {
   return assets.sort((a, b) => a.url.localeCompare(b.url));
 }
 
-router.get('/assets', (_req, res) => {
-  return res.json({ data: listPublicAssets() });
+router.get('/assets', async (_req, res) => {
+  const [cloudAssets, localAssets] = await Promise.all([
+    listCloudinaryAssets().catch(() => []),
+    Promise.resolve(listPublicAssets()),
+  ]);
+  return res.json({ data: [...cloudAssets, ...localAssets] });
 });
 
-router.post('/upload', (req, res) => {
+router.post('/upload', async (req, res) => {
   try {
     const { filename = 'image', dataUrl = '' } = req.body || {};
     const match = /^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/.exec(dataUrl);
@@ -300,6 +324,15 @@ router.post('/upload', (req, res) => {
       return res.status(413).json({ error: 'Image must be 5 MB or smaller.' });
     }
 
+    // Prefer Cloudinary permanent CDN storage when configured
+    if (isCloudinaryConfigured()) {
+      const asset = await uploadImageToCloudinary({ dataUrl, filename });
+      return res.status(201).json({
+        message: 'Uploaded to Cloudinary.',
+        asset,
+      });
+    }
+
     fs.mkdirSync(UPLOAD_DIR, { recursive: true });
     const base = path
       .basename(filename, path.extname(filename))
@@ -309,16 +342,17 @@ router.post('/upload', (req, res) => {
     fs.writeFileSync(path.join(UPLOAD_DIR, finalName), buffer);
 
     return res.status(201).json({
-      message: 'Image uploaded.',
+      message: 'Image uploaded locally (configure Cloudinary for permanent cloud storage).',
       asset: {
         name: finalName,
         url: `/uploads/${finalName}`,
         size: buffer.length,
+        storage: 'local',
       },
     });
   } catch (err) {
     console.error('[Admin] upload error:', err);
-    return res.status(500).json({ error: 'Failed to save uploaded image.' });
+    return res.status(500).json({ error: err.message || 'Failed to save uploaded image.' });
   }
 });
 
