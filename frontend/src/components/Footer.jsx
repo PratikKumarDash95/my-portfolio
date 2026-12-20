@@ -1,4 +1,4 @@
-import { Github, Linkedin, Instagram, Facebook, Mail, Globe, Twitter, Shield, Coffee } from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook, Mail, Globe, Twitter, Coffee, ArrowUp } from 'lucide-react';
 import { CodeMark } from './Navbar.jsx';
 import { handleNavClick } from '../utils/nav.js';
 
@@ -12,9 +12,9 @@ const iconMap = {
   globe: Globe,
 };
 
-export default function Footer({ data, coffee, onOpenAdmin, onOpenCoffee }) {
+export default function Footer({ data, coffee, onOpenCoffee }) {
   const brandName = data?.brandName || 'Pratik Kumar Dash';
-  const copyrightText = data?.copyrightText || 'Built with the MERN stack.';
+  const copyrightText = data?.copyrightText || 'All rights reserved.';
   const socials = data?.socials || [];
 
   return (
@@ -29,7 +29,7 @@ export default function Footer({ data, coffee, onOpenAdmin, onOpenCoffee }) {
           <span className="text-sm font-semibold tracking-wide">{brandName}</span>
         </a>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-500">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-neutral-500">
           <span>
             &copy; {new Date().getFullYear()} {brandName}. {copyrightText}
           </span>
@@ -44,17 +44,13 @@ export default function Footer({ data, coffee, onOpenAdmin, onOpenCoffee }) {
             </button>
           )}
           <a
-            href="/admin"
-            onClick={(e) => {
-              if (onOpenAdmin) {
-                e.preventDefault();
-                onOpenAdmin();
-              }
-            }}
-            className="inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-[11px] font-medium text-neutral-500 transition hover:border-[#dc142c]/50 hover:text-white"
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
+            aria-label="Back to top"
+            className="inline-flex items-center gap-1 rounded-md border border-white/10 px-2.5 py-1 text-[11px] font-medium text-neutral-400 transition hover:border-white/25 hover:text-white"
           >
-            <Shield className="h-3 w-3" />
-            <span>Admin</span>
+            <ArrowUp className="h-3 w-3" />
+            <span>Top</span>
           </a>
         </div>
 

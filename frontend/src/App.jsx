@@ -11,13 +11,7 @@ import CoffeeModal from './components/CoffeeModal.jsx';
 import IntroSplash, { hasSeenIntro } from './components/IntroSplash.jsx';
 import { fetchSiteData, resolveAssetUrl } from './api/client.js';
 import { scrollToPath, toCleanPath } from './utils/nav.js';
-import {
-  fallbackSiteConfig,
-  fallbackProjects,
-  fallbackCertifications,
-} from './data/fallback.js';
-
-const ADMIN_URL = (import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174').replace(/\/$/, '');
+import { fallbackSiteConfig, fallbackProjects, fallbackCertifications } from './data/fallback.js';
 
 export default function App() {
   const [siteConfig, setSiteConfig] = useState(fallbackSiteConfig);
@@ -93,9 +87,6 @@ export default function App() {
       <Footer
         data={siteConfig.footer}
         coffee={siteConfig.coffee}
-        onOpenAdmin={() => {
-          window.open(ADMIN_URL, '_blank', 'noopener,noreferrer');
-        }}
         onOpenCoffee={() => setCoffeeOpen(true)}
       />
 
