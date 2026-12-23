@@ -8,12 +8,9 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/u6cowbaz/image/upload/v1797758977/pratik-portfolio/portrait.png</image:loc>
-      <image:title>Pratik Dash — AI &amp; ML and Full-Stack Engineer</image:title>
-      <image:caption>Official portfolio portrait of Pratik Dash (Pratik Kumar Dash)</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://res.cloudinary.com/u6cowbaz/image/upload/v1797758974/pratik-portfolio/logo.png</image:loc>
-      <image:title>Pratik Dash (PD) Official Logo</image:title>
     </image:image>
   </url>
 </urlset>
