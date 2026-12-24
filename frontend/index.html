@@ -299,15 +299,9 @@ h2 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
 .hero-shade{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(0,0,0,.55),transparent 46%),
   linear-gradient(180deg,rgba(0,0,0,.45),transparent 26%,transparent 74%,rgba(5,5,5,.6))}
-.hero-copy{position:absolute;z-index:4;left:clamp(20px,4.5vw,64px);top:26%;max-width:min(620px,88vw)}
-.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;padding:7px 14px;border-radius:999px;
-  background:rgba(12,12,15,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);
-  font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#f4f4f6}
-.hero-kicker i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(232,17,45,.9)}
+.hero-copy{position:absolute;z-index:4;left:clamp(20px,4.5vw,64px);top:29%;max-width:min(620px,88vw)}
 .hero-copy h1{font-size:clamp(54px,7.6vw,108px);line-height:1.02;font-weight:800;letter-spacing:-.025em;
   text-transform:uppercase;text-shadow:0 10px 44px rgba(0,0,0,.65)}
-.hero-copy h1 .h1-id{display:block;font-size:13px;font-weight:750;letter-spacing:.11em;line-height:1.3;
-  color:#e8e8ee;margin-bottom:12px;text-shadow:none}
 .coffee-btn{display:inline-flex;align-items:center;gap:11px;margin-top:36px;padding:17px 30px;border-radius:13px;
   background:linear-gradient(160deg,#f01430,#c40e26);color:#fff;font-size:16.5px;font-weight:700;
   box-shadow:0 18px 44px rgba(232,17,45,.45),inset 0 1px 0 rgba(255,255,255,.28);
@@ -315,14 +309,14 @@ h2 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
 .coffee-btn svg{width:20px;height:20px}
 .coffee-btn:hover{transform:translateY(-3px);box-shadow:0 26px 56px rgba(232,17,45,.58),inset 0 1px 0 rgba(255,255,255,.28)}
 .hero-portrait{position:absolute;z-index:3;bottom:0;left:50%;
-  transform:translate(-38%,var(--py,0px));
+  transform:translate3d(-38%,var(--py,0px),0);
   height:min(86svh,880px);width:auto;max-width:none;object-fit:contain;
   filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));pointer-events:none;will-change:transform}
 @media(max-width:880px){
   .hero-copy{top:17%}
   .hero-copy h1{font-size:clamp(46px,13.5vw,72px)}
   .coffee-btn{margin-top:26px;padding:15px 24px;font-size:15.5px}
-  .hero-portrait{height:60svh;left:58%;transform:translate(-50%,var(--py,0px))}
+  .hero-portrait{height:60svh;left:58%;transform:translate3d(-50%,var(--py,0px),0)}
   .hero-bg{object-position:center 70%}
 }
 
@@ -628,15 +622,15 @@ html.nav-solid .nav::before{opacity:1}
 <!-- ONE navbar — same from hero to footer, never changes -->
 <header class="nav">
   <div class="nav-in">
-    <a class="nav-logo" href="#top" aria-label="Pratik Dash — home"><img src="https://res.cloudinary.com/u6cowbaz/image/upload/f_auto,q_auto/v1797758974/pratik-portfolio/logo.png" alt="PD — Pratik Dash logo" width="76" height="44"></a>
+    <a class="nav-logo" href="/" aria-label="Pratik Dash — home"><img src="https://res.cloudinary.com/u6cowbaz/image/upload/f_auto,q_auto/v1797758974/pratik-portfolio/logo.png" alt="PD — Pratik Dash logo" width="76" height="44"></a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#work" data-nav="work">Work</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="#projects" data-nav="projects">Projects</a>
-      <a href="#certifications" data-nav="certifications">Certificates</a>
-      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="/work" data-nav="work">Work</a>
+      <a href="/about" data-nav="about">About</a>
+      <a href="/projects" data-nav="projects">Projects</a>
+      <a href="/certificates" data-nav="certifications">Certificates</a>
+      <a href="/contact" data-nav="contact">Contact</a>
     </nav>
-    <a class="hire-btn" href="#" id="hireBtn" download="Pratik_Kumar_Dash_CV.pdf" aria-label="Hire Me — download CV">Hire Me</a>
+    <a class="hire-btn" href="/contact" id="hireBtn" download="Pratik_Kumar_Dash_CV.pdf" aria-label="Hire Me — download CV">Hire Me</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
@@ -644,11 +638,11 @@ html.nav-solid .nav::before{opacity:1}
 </header>
 <div class="mobile-menu" id="mobileMenu">
   <nav class="mobile-panel" aria-label="Mobile">
-    <a href="#work" data-nav="work">Work <span>01</span></a>
-    <a href="#about" data-nav="about">About <span>02</span></a>
-    <a href="#projects" data-nav="projects">Projects <span>03</span></a>
-    <a href="#certifications" data-nav="certifications">Certificates <span>04</span></a>
-    <a href="#contact" data-nav="contact">Contact <span>05</span></a>
+    <a href="/work" data-nav="work">Work <span>01</span></a>
+    <a href="/about" data-nav="about">About <span>02</span></a>
+    <a href="/projects" data-nav="projects">Projects <span>03</span></a>
+    <a href="/certificates" data-nav="certifications">Certificates <span>04</span></a>
+    <a href="/contact" data-nav="contact">Contact <span>05</span></a>
   </nav>
 </div>
 
@@ -1061,8 +1055,8 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
   <img class="hero-bg" src="https://res.cloudinary.com/u6cowbaz/image/upload/f_auto,q_auto/v1797758960/pratik-portfolio/hero-bg.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
-    <h1><span class="hero-kicker"><i></i>Pratik Dash · AI &amp; ML · Full-Stack</span>Built to<br>Ship</h1>
-    <a class="coffee-btn" href="#contact">
+    <h1><span class="sr-only">Pratik Dash — AI &amp; ML and Full-Stack Engineer: </span>Built to<br>Ship</h1>
+    <a class="coffee-btn" href="/contact">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 110 8h-1M3 8h14v6a5 5 0 01-5 5H8a5 5 0 01-5-5V8z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>
       Buy Me a Coffee</a>
   </div>
@@ -1076,7 +1070,7 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
       <span class="label"><i></i>What I Build</span>
       <h2><span class="hl"><span>Work that</span></span><span class="hl" style="--hd:.1s"><span><span class="outline">ships,</span></span></span><span class="hl" style="--hd:.2s"><span>not demos<span class="red">.</span></span></span></h2>
       <p class="lead">Four focus areas, one engineer — database to deployment.</p>
-      <a class="btn btn-red" href="#contact">Start a project
+      <a class="btn btn-red" href="/contact">Start a project
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
 
@@ -1153,7 +1147,7 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
       <span class="portrait-shade" aria-hidden="true"></span>
     </div>
     <div class="about-copy rv" style="--d:.12s">
-      <span class="label"><i></i>About</span>
+      <span class="label"><i></i>Pratik Dash · AI &amp; ML · Full-Stack</span>
       <h2><span class="hl"><span>Software for</span></span><span class="hl" style="--hd:.1s"><span>real users,</span></span><span class="hl" style="--hd:.2s"><span><span class="outline">from</span> <span class="red">Odisha.</span></span></span></h2>
       <p class="lead">I'm Pratik Dash (Pratik Kumar Dash) — an AI &amp; ML and full-stack MERN developer at Centurion University, Bhubaneswar.
         I build web products end to end: database, API, interface, deployment.
@@ -1290,7 +1284,7 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
     <div class="more-clients rv shine">
       <div><b>More clients <span class="red">coming.</span></b>
       <p>Your brand could be the next frame on this wall.</p></div>
-      <a class="btn btn-red magnetic" href="#contact">Become a client<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="btn btn-red magnetic" href="/contact">Become a client<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </section>
@@ -1605,10 +1599,10 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
       <div class="foot-links">
         <div class="foot-col">
           <h4>Explore</h4>
-          <a href="#top">Home</a><a href="#work">Work</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a><a href="#education">Education</a>
-          <a href="#certifications">Certificates</a><a href="#contact">Contact</a>
+          <a href="/home">Home</a><a href="/work">Work</a>
+          <a href="/projects">Projects</a>
+          <a href="/about">About</a><a href="/education">Education</a>
+          <a href="/certificates">Certificates</a><a href="/contact">Contact</a>
         </div>
         <div class="foot-col">
           <h4>Live work &amp; profiles</h4>
@@ -1779,15 +1773,12 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
   }
 
   /* ============================================================
-     Water-flow smooth scroll (Lenis-style, continuous)
+     Butter-smooth water-flow scroll (delta-time exponential ease)
      ------------------------------------------------------------
-     One rAF loop runs all the time. Wheel / keys / anchors only
-     move a TARGET; every frame the real scroll position eases
-     toward that target with delta-time-corrected exponential
-     damping (lerp ≈ 0.07 per frame at 60fps). No durations, no
-     timestamps, no steps, no snapping — input just adds flow,
-     and the page glides and settles like water.
-     Touch scrolling stays 100% native.
+     One rAF loop runs smoothly. Wheel / keys / links only advance
+     targetY; currentY eases toward it via time-corrected damping
+     without fighting async scroll events or running per-frame
+     DOM measurements when idle. Touch scrolling stays native.
      ============================================================ */
   var heroEl = document.querySelector(".hero");
   var portrait = document.getElementById("heroPortrait");
@@ -1796,85 +1787,114 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
   var spySections = ["work","about","projects","certifications","contact"]
     .map(function(id){ return document.getElementById(id); });
   var spyLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
-  function updateNavSolid(){
-    var pastHero = window.scrollY >= heroEl.offsetHeight - navEl.offsetHeight;
-    document.documentElement.classList.toggle("nav-solid", pastHero);
-    var current = null;
-    spySections.forEach(function(el){
-      if (el && el.getBoundingClientRect().top <= 150) current = el.id;
-    });
-    spyLinks.forEach(function(a){
-      var on = a.getAttribute("data-nav") === current;
-      a.classList.toggle("on", on);
-      if (on) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+  var cachedMaxY = 0;
+  var cachedHeroH = 0;
+  var cachedNavH = 0;
+  var spyTops = [];
+  function measureLayout(){
+    cachedMaxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    cachedHeroH = heroEl ? heroEl.offsetHeight : 0;
+    cachedNavH = navEl ? navEl.offsetHeight : 0;
+    var sy = window.scrollY;
+    spyTops = spySections.map(function(el){
+      return el ? { id: el.id, top: el.getBoundingClientRect().top + sy } : null;
     });
   }
-  updateNavSolid();
+  measureLayout();
+
+  var lastSolid = null;
+  var lastCurrentNav = "__init__";
+  function updateNavSolid(scrollPos){
+    var y = typeof scrollPos === "number" ? scrollPos : window.scrollY;
+    var pastHero = y >= cachedHeroH - cachedNavH;
+    if (pastHero !== lastSolid){
+      lastSolid = pastHero;
+      document.documentElement.classList.toggle("nav-solid", pastHero);
+    }
+    var current = null;
+    var triggerY = y + 150;
+    for (var i = 0; i < spyTops.length; i++){
+      if (spyTops[i] && spyTops[i].top <= triggerY) current = spyTops[i].id;
+    }
+    if (current !== lastCurrentNav){
+      lastCurrentNav = current;
+      spyLinks.forEach(function(a){
+        var on = a.getAttribute("data-nav") === current;
+        a.classList.toggle("on", on);
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+  }
+  updateNavSolid(window.scrollY);
   var menuOpen = false;
   var certOpen = false;
 
   var targetY  = window.scrollY;   /* where the flow is heading */
   var currentY = window.scrollY;   /* where the page actually is */
-  var expectedY = window.scrollY;  /* last position WE set (to spot native scrolls) */
+  var lastScrollSetT = -999;       /* timestamp of our own window.scrollTo call */
+  var lastRenderedY = -1;
   var lastT = performance.now();
 
-  function maxScroll(){
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-  function clampY(y){ return Math.min(Math.max(y, 0), maxScroll()); }
+  function maxScroll(){ return cachedMaxY; }
+  function clampY(y){ return Math.min(Math.max(y, 0), cachedMaxY); }
   function syncToNative(){
-    targetY = currentY = expectedY = window.scrollY;
+    targetY = currentY = window.scrollY;
+    lastRenderedY = currentY;
   }
 
   function flowLoop(now){
     requestAnimationFrame(flowLoop);
-    var dt = Math.min((now - lastT) / 1000, 0.05); /* seconds, capped for tab-switch */
+    var dt = Math.min(Math.max((now - lastT) / 1000, 0.001), 0.033); /* capped for 30fps+ smoothness */
     lastT = now;
-    if (dt <= 0) return;
 
     var diff = targetY - currentY;
-    if (Math.abs(diff) > 0.05){
-      /* exponential damping: same feel at 60Hz, 120Hz, any refresh rate */
-      var step = diff * (1 - Math.exp(-dt * 4.4));
-      /* cap peak speed so long anchor glides flow instead of launching */
-      var maxStep = dt * 4200;
+    if (Math.abs(diff) > 0.15){
+      /* responsive butter-smooth exponential damping across 60Hz / 120Hz / 144Hz */
+      var step = diff * (1 - Math.exp(-dt * 5.8));
+      var maxStep = dt * 7200;
       if (step >  maxStep) step =  maxStep;
       if (step < -maxStep) step = -maxStep;
       currentY += step;
-      expectedY = currentY;
+      lastScrollSetT = now;
       window.scrollTo(0, currentY);
     } else if (currentY !== targetY){
       currentY = targetY;
-      expectedY = currentY;
+      lastScrollSetT = now;
       window.scrollTo(0, currentY);
     }
 
-    /* subtle hero parallax, driven by the same fluid position */
-    if (!reduced && portrait){
-      var y = currentY;
-      if (y < heroEl.offsetHeight){
-        portrait.style.setProperty("--py", Math.min(y * 0.05, 46).toFixed(1) + "px");
+    if (Math.abs(currentY - lastRenderedY) > 0.05){
+      lastRenderedY = currentY;
+      if (!reduced && portrait && currentY < cachedHeroH){
+        portrait.style.setProperty("--py", Math.min(currentY * 0.05, 46).toFixed(1) + "px");
       }
+      if (armed) markInView();
+      updateNavSolid(currentY);
     }
-    if (armed) markInView();
-    updateNavSolid();
   }
   if (!reduced) requestAnimationFrame(flowLoop);
 
   function glideTo(y){
     armReveals();
-    if (reduced){ window.scrollTo(0, clampY(y)); syncToNative(); return; }
-    targetY = clampY(y); /* same water flow as wheel — no timed animation */
+    measureLayout();
+    if (reduced){
+      var c = clampY(y);
+      window.scrollTo(0, c);
+      syncToNative();
+      updateNavSolid(c);
+      return;
+    }
+    targetY = clampY(y);
   }
 
-  /* wheel: accumulate into the target, never scroll directly */
+  /* wheel: accumulate smoothly into targetY */
   window.addEventListener("wheel", function(e){
     if (reduced || !finePointer || menuOpen || certOpen || e.ctrlKey) return;
     var t = e.target;
     if (t && t.closest && t.closest("textarea")) return; /* let the form field scroll */
     armReveals();
-    var delta = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1);
+    var delta = e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? window.innerHeight * 0.9 : 1);
     targetY = clampY(targetY + delta);
     e.preventDefault();
   }, {passive: false});
@@ -1904,18 +1924,28 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
     syncToNative();
   }, {passive: true});
 
-  /* scrollbar drag / any native scroll: sync, never fight it */
+  /* scrollbar drag / native scroll: never interrupt active smooth glide due to DPI rounding */
+  var draggingBar = false;
   window.addEventListener("pointerdown", function(e){
-    if (e.clientX >= document.documentElement.clientWidth) syncToNative();
+    if (e.clientX >= document.documentElement.clientWidth){
+      draggingBar = true;
+      syncToNative();
+    }
   }, {passive: true});
+  window.addEventListener("pointerup", function(){ draggingBar = false; }, {passive: true});
   window.addEventListener("scroll", function(){
-    if (Math.abs(window.scrollY - expectedY) > 2) syncToNative();
-    updateNavSolid();
+    if (draggingBar || (performance.now() - lastScrollSetT > 120 && Math.abs(targetY - currentY) <= 0.5)){
+      syncToNative();
+    }
+    updateNavSolid(window.scrollY);
   }, {passive: true});
   window.addEventListener("resize", function(){
+    measureLayout();
     targetY = clampY(targetY);
-    if (Math.abs(window.scrollY - expectedY) > 2) syncToNative();
+    if (performance.now() - lastScrollSetT > 120) syncToNative();
+    updateNavSolid(window.scrollY);
   });
+  window.addEventListener("load", measureLayout);
 
   /* ---------- mobile menu ---------- */
   var burger = document.getElementById("burger");
@@ -1934,20 +1964,34 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
     if (e.key === "Escape" && menuOpen) setMenu(false);
   });
 
-  /* anchor links glide with the water flow; old 5-page hashes
-     (#/work/projects, #/about/education…) still land on the right section */
-  var legacyTargets = {"":"top","/":"top","/home":"top","/home/work":"work",
-    "/work":"projects","/work/projects":"projects","/work/clients":"clients",
+  /* clean path routing (/home, /work, /about, /projects, /certificates, /contact) with zero # hashes */
+  var routeTargets = {
+    "":"top","/":"top","/home":"top","/home/work":"work",
+    "/work":"work","/work/projects":"projects","/work/clients":"clients",
     "/work/process":"process","/about":"about","/about/skills":"skills",
-    "/about/education":"education","/certificates":"certifications",
+    "/about/education":"education","/skills":"skills","/education":"education",
+    "/projects":"projects","/clients":"clients","/process":"process",
+    "/certificates":"certifications","/certifications":"certifications",
     "/contact":"contact",top:"top",home:"top",work:"work",about:"about",
     skills:"skills",education:"education",projects:"projects",
     clients:"clients",process:"process",certifications:"certifications",
-    certificates:"certifications",contact:"contact"};
-  function targetForHash(hash){
-    var key = hash.replace(/^#/, "");
-    var id = legacyTargets[key] || key;
-    return document.getElementById(id);
+    certificates:"certifications",contact:"contact"
+  };
+  var pathForId = {
+    top:"/",work:"/work",about:"/about",skills:"/skills",projects:"/projects",
+    clients:"/clients",process:"/process",education:"/education",
+    certifications:"/certificates",contact:"/contact"
+  };
+  function cleanRouteKey(raw){
+    if (!raw) return "";
+    var s = String(raw).replace(/^#/, "");
+    if (s.length > 1) s = s.replace(/\/+$/, "");
+    return s.toLowerCase();
+  }
+  function targetForRoute(raw){
+    var key = cleanRouteKey(raw);
+    var id = routeTargets[key] || key;
+    return id ? document.getElementById(id) : null;
   }
   function glideToEl(el){
     if (!el) return;
@@ -1955,23 +1999,33 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
       el.getBoundingClientRect().top + window.scrollY - 76);
   }
   document.addEventListener("click", function(e){
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    var hash = a.getAttribute("href");
-    if (hash.length < 2) return;
-    var el = targetForHash(hash);
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.id === "hireBtn") return;
+    var href = a.getAttribute("href");
+    if (!href || (href.charAt(0) !== "/" && href.charAt(0) !== "#")) return;
+    if (href.charAt(0) === "/" && href.indexOf("//") === 0) return;
+    var el = targetForRoute(href);
     if (!el) return;
     e.preventDefault();
     if (menuOpen) setMenu(false);
     glideToEl(el);
-    if (history.pushState) history.pushState(null, "", "#" + el.id);
+    var nextPath = href.charAt(0) === "/" ? href : (pathForId[el.id] || "/");
+    if (history.pushState && location.pathname + location.hash !== nextPath){
+      history.pushState(null, "", nextPath);
+    }
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
     el.focus({preventScroll: true});
   });
   window.addEventListener("popstate", function(){
-    glideToEl(targetForHash(location.hash) || heroEl);
+    var el = targetForRoute(location.hash || location.pathname) || heroEl;
+    glideToEl(el);
   });
-  document.getElementById("toTop").addEventListener("click", function(){ glideTo(0); });
+  document.getElementById("toTop").addEventListener("click", function(){
+    glideTo(0);
+    if (history.pushState && (location.pathname !== "/" || location.hash)){
+      history.pushState(null, "", "/");
+    }
+  });
 
   /* ---------- counters ---------- */
   function animateCount(el){
@@ -2013,6 +2067,7 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
         item.classList.add("open");
         head.setAttribute("aria-expanded", "true");
       }
+      setTimeout(measureLayout, 620);
     });
   });
 
@@ -2138,6 +2193,7 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
       });
       void document.getElementById("certGrid").offsetWidth; /* restart pop animation */
       visibleCards().forEach(function(c){ c.classList.add("repop"); });
+      measureLayout();
     });
   });
 
@@ -2257,19 +2313,23 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
   }
 
 
-  /* deep link (#projects, #contact, legacy #/about/education…):
-     land straight on that section of the one page */
+  /* deep link (/work, /projects, /contact or legacy #projects…):
+     land straight on that section of the one page without keeping a # hash */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  var startEl = location.hash ? targetForHash(location.hash) : null;
+  var startEl = targetForRoute(location.hash || location.pathname);
+  if (location.hash && history.replaceState){
+    history.replaceState(null, "", startEl ? (pathForId[startEl.id] || "/") : "/");
+  }
   if (startEl && startEl.id !== "top"){
     requestAnimationFrame(function(){
-      window.scrollTo(0, Math.max(0,
-        startEl.getBoundingClientRect().top + window.scrollY - 76));
+      measureLayout();
+      var dest = Math.max(0, startEl.getBoundingClientRect().top + window.scrollY - 76);
+      window.scrollTo(0, dest);
       syncToNative();
-      updateNavSolid();
+      updateNavSolid(dest);
     });
   }
-  updateNavSolid();
+  updateNavSolid(window.scrollY);
 
 
 })();
@@ -2297,7 +2357,7 @@ footer{background:#050506;border-top:1px solid var(--line);padding:72px 0 36px}
     var s = document.createElement("script");
     s.src = "/cv-data.js";
     s.onload = downloadCv;
-    s.onerror = function(){ location.href = "#contact"; };
+    s.onerror = function(){ location.href = "/contact"; };
     document.head.appendChild(s);
   });
 })();
